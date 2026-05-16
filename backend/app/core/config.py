@@ -1,0 +1,76 @@
+"""
+MobileVoice Backend - Core Configuration
+"""
+import json
+from typing import List
+from pydantic_settings import BaseSettings
+from pydantic import field_validator
+
+
+class Settings(BaseSettings):
+    """Application settings loaded from environment variables."""
+
+    # Server
+    HOST: str = "0.0.0.0"
+    PORT: int = 8000
+    DEBUG: bool = False
+
+    # LLM provider: "azure" or "gemini"
+    LLM_PROVIDER: str = "azure"
+
+    # Azure OpenAI
+    AZURE_OPENAI_API_KEY: str = ""
+    AZURE_OPENAI_ENDPOINT: str = ""
+    AZURE_OPENAI_API_VERSION: str = "2024-12-01-preview"
+    AZURE_OPENAI_DEPLOYMENT_NAME: str = "gpt-4o-mini"
+
+    # Gemini
+    GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-2.5-flash"
+
+    # STT (PhoWhisper via faster-whisper)
+    STT_MODEL_SIZE: str = "small"
+    STT_DEVICE: str = "auto"
+    STT_COMPUTE_TYPE: str = "float16"
+
+    # TTS (Piper)
+    TTS_VOICE: str = "vi_VN-vais1000-medium"
+    TTS_SPEAKER_ID: int = 0
+    TTS_VOICE_DIR: str = "./models/piper"
+    TTS_OUTPUT_DIR: str = "./audio_cache"
+
+    # General
+    MAX_AUDIO_DURATION_SECONDS: int = 60
+    CORS_ORIGINS: List[str] = ["*"]
+
+    # System prompt for Vietnamese voice assistant
+    SYSTEM_PROMPT: str = (
+        "Bạn là một trợ lý AI thông minh, thân thiện, giao tiếp bằng tiếng Việt. "
+        "Bạn trả lời ngắn gọn, rõ ràng và hữu ích. "
+        "Khi người dùng hỏi bằng giọng nói, hãy trả lời tự nhiên như đang trò chuyện."
+    )
+
+    @field_validator("CORS_ORIGINS", mode="before")
+    @classmethod
+    def parse_cors_origins(cls, v):
+        if isinstance(v, str):
+            try:
+                return json.loads(v)
+            except json.JSONDecodeError:
+                return [origin.strip() for origin in v.split(",")]
+        return v
+
+    @field_validator("LLM_PROVIDER")
+    @classmethod
+    def validate_llm_provider(cls, v):
+        provider = v.strip().lower()
+        if provider not in {"azure", "gemini"}:
+            raise ValueError("LLM_PROVIDER must be either 'azure' or 'gemini'")
+        return provider
+
+    class Config:
+        env_file = ".env"
+        env_file_encoding = "utf-8"
+
+
+settings = Settings()

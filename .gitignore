@@ -1,0 +1,78 @@
+# ========================
+# Python / Backend
+# ========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+.venv/
+env/
+.env
+*.log
+
+# ========================
+# ML Models & Large Files
+# ========================
+backend/models/
+*.onnx
+*.bin
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.tflite
+*.ckpt
+*.safetensors
+*.gguf
+*.ggml
+
+# ========================
+# Audio Cache
+# ========================
+backend/audio_cache/
+*.wav
+*.mp3
+*.flac
+*.ogg
+
+# ========================
+# Docker
+# ========================
+.docker/
+
+# ========================
+# Node / Mobile (Expo)
+# ========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.expo/
+dist/
+web-build/
+*.tsbuildinfo
+
+# ========================
+# IDE & OS
+# ========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ========================
+# Testing
+# ========================
+.coverage
+htmlcov/
+.pytest_cache/
+coverage/
