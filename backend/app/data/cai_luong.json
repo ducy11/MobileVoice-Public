@@ -1,0 +1,322 @@
+{
+  "art_form": {
+    "id": "cai-luong",
+    "name": "Cải lương",
+    "origin": "Cải lương là loại hình nghệ thuật sân khấu ca kịch đặc trưng của Nam Bộ Việt Nam, hình thành vào đầu thế kỷ 20, phát triển từ nghệ thuật đờn ca tài tử. Từ 'cải lương' có nghĩa là 'sửa đổi cho tốt hơn', phản ánh tinh thần cách tân từ nghệ thuật truyền thống. Cải lương ra đời khoảng năm 1918-1920 tại miền Tây Nam Bộ, khi các nghệ nhân đờn ca tài tử bắt đầu thêm diễn xuất sân khấu vào phần trình diễn âm nhạc.",
+    "origin_simple": "Cải lương là loại hát kịch ở miền Nam Việt Nam, bắt đầu hơn 100 năm trước. Nó phát triển từ đờn ca tài tử, tức là nhạc truyền thống miền Tây.",
+    "key_characteristics": [
+      "Kết hợp ca hát, diễn xuất và âm nhạc trên sân khấu",
+      "Sử dụng bài Vọng cổ làm trung tâm",
+      "Nhạc cụ truyền thống kết hợp nhạc cụ phương Tây",
+      "Nội dung phản ánh đời sống xã hội, lịch sử, tình cảm",
+      "Trang phục và hóa trang cầu kỳ theo nhân vật",
+      "Ngôn ngữ gần gũi với tiếng nói hàng ngày của người Nam Bộ"
+    ],
+    "instruments": [
+      {"name": "Đàn kìm", "description": "Nhạc cụ chủ đạo, còn gọi là nguyệt cầm"},
+      {"name": "Đàn tranh", "description": "Đàn 16-17 dây, âm thanh trong trẻo"},
+      {"name": "Guitar phím lõm", "description": "Guitar được cải biến đặc trưng cho âm nhạc tài tử"},
+      {"name": "Đàn cò", "description": "Nhạc cụ hai dây kéo bằng cung"},
+      {"name": "Sáo trúc", "description": "Sáo làm từ tre, âm thanh du dương"},
+      {"name": "Song lang", "description": "Nhạc cụ gõ giữ nhịp cho dàn nhạc"}
+    ],
+    "sources": ["Viện Nghiên cứu Văn hóa Nghệ thuật Việt Nam", "Hội Sân khấu TP. Hồ Chí Minh", "UNESCO - Đờn ca tài tử Nam Bộ"]
+  },
+  "artists": [
+    {
+      "id": "cao-van-lau",
+      "name": "Cao Văn Lầu",
+      "birth_year": 1892,
+      "death_year": 1976,
+      "gender": "male",
+      "province_of_origin": "Bạc Liêu",
+      "biography": "Cao Văn Lầu (1892-1976), tên thật Cao Văn Lầu, sinh tại Long An, lớn lên tại Bạc Liêu. Ông là nhạc sĩ sáng tác bản 'Dạ cổ hoài lang' (1919) - bản nhạc nền tảng phát triển thành bài Vọng cổ, linh hồn của nghệ thuật cải lương. Ông được xem là 'hậu tổ' của đờn ca tài tử và cải lương.",
+      "biography_simple": "Ông Cao Văn Lầu sinh năm 1892 ở Bạc Liêu. Ông sáng tác bài 'Dạ cổ hoài lang' rất nổi tiếng, là bài hát quan trọng nhất trong cải lương.",
+      "notable_works": ["da-co-hoai-lang"],
+      "related_sites": ["nha-hat-cao-van-lau", "khu-luu-niem-nhac-si-cao-van-lau"],
+      "sources": ["Bách khoa toàn thư Việt Nam", "Sở Văn hóa tỉnh Bạc Liêu"]
+    },
+    {
+      "id": "phung-ha",
+      "name": "Phùng Há",
+      "birth_year": 1911,
+      "death_year": 2009,
+      "gender": "female",
+      "province_of_origin": "Long An",
+      "biography": "Nghệ sĩ Nhân dân Phùng Há (1911-2009) là một trong những nghệ sĩ cải lương vĩ đại nhất Việt Nam. Bà gốc Hoa, tên thật là Trương Phụng Hảo, bắt đầu sự nghiệp từ năm 13 tuổi. Bà nổi tiếng với các vai diễn bi kịch và đóng góp to lớn trong việc đưa cải lương lên đỉnh cao nghệ thuật.",
+      "biography_simple": "Bà Phùng Há là nghệ sĩ cải lương nổi tiếng nhất, diễn từ năm 13 tuổi đến khi rất già. Bà diễn hay lắm và được mọi người yêu mến.",
+      "notable_works": [],
+      "related_sites": [],
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh", "Bách khoa toàn thư Việt Nam"]
+    },
+    {
+      "id": "ut-tra-on",
+      "name": "Út Trà Ôn",
+      "birth_year": 1919,
+      "death_year": 2001,
+      "gender": "male",
+      "province_of_origin": "Vĩnh Long",
+      "biography": "Nghệ sĩ Nhân dân Út Trà Ôn (1919-2001), tên thật Nguyễn Thành Út, quê Trà Ôn, Vĩnh Long. Ông được mệnh danh là 'Vua Vọng cổ' với giọng ca trầm ấm đặc biệt. Ông là người nâng bài Vọng cổ lên thành nghệ thuật đỉnh cao.",
+      "biography_simple": "Ông Út Trà Ôn quê Vĩnh Long, được gọi là 'Vua Vọng cổ' vì hát Vọng cổ hay nhất. Giọng ông rất trầm ấm, ai nghe cũng mê.",
+      "notable_works": [],
+      "related_sites": [],
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh"]
+    },
+    {
+      "id": "thanh-nga",
+      "name": "Thanh Nga",
+      "birth_year": 1942,
+      "death_year": 1978,
+      "gender": "female",
+      "province_of_origin": "Tiền Giang",
+      "biography": "Nghệ sĩ Thanh Nga (1942-1978) là 'Nữ hoàng sân khấu cải lương', nổi tiếng với vẻ đẹp và tài năng diễn xuất xuất sắc. Bà đoạt giải Thanh Tâm năm 16 tuổi, trở thành biểu tượng của cải lương miền Nam.",
+      "biography_simple": "Bà Thanh Nga là nữ nghệ sĩ cải lương đẹp và tài giỏi nhất, được gọi là 'Nữ hoàng cải lương'. Bà đoạt giải lớn khi mới 16 tuổi.",
+      "notable_works": [],
+      "related_sites": [],
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh", "Bách khoa toàn thư Việt Nam"]
+    },
+    {
+      "id": "bach-tuyet",
+      "name": "Bạch Tuyết",
+      "birth_year": 1945,
+      "death_year": null,
+      "gender": "female",
+      "province_of_origin": "Tiền Giang",
+      "biography": "Nghệ sĩ Nhân dân Bạch Tuyết, sinh năm 1945, được mệnh danh là 'Cải lương chi bảo' (Báu vật cải lương). Bà có học vấn cao (Tiến sĩ Nghệ thuật học) và đóng góp lớn trong việc nghiên cứu, bảo tồn và phát triển nghệ thuật cải lương.",
+      "biography_simple": "Bà Bạch Tuyết là nghệ sĩ cải lương được gọi là 'Báu vật cải lương'. Bà vừa diễn hay vừa nghiên cứu và dạy cải lương.",
+      "notable_works": [],
+      "related_sites": [],
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh"]
+    },
+    {
+      "id": "soai-linh-tam",
+      "name": "Thành Được",
+      "birth_year": 1934,
+      "death_year": null,
+      "gender": "male",
+      "province_of_origin": "Bạc Liêu",
+      "biography": "Nghệ sĩ Nhân dân Thành Được (sinh 1934) là một trong những nghệ sĩ cải lương nổi tiếng nhất với giọng ca ngọt ngào và lối diễn tự nhiên. Ông và Thanh Nga từng là đôi diễn viên được yêu thích nhất sân khấu cải lương.",
+      "biography_simple": "Ông Thành Được quê Bạc Liêu, hát cải lương hay và diễn rất tự nhiên, được khán giả yêu mến nhiều.",
+      "notable_works": [],
+      "related_sites": [],
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh"]
+    },
+    {
+      "id": "le-thuy",
+      "name": "Lệ Thủy",
+      "birth_year": 1948,
+      "death_year": null,
+      "gender": "female",
+      "province_of_origin": "Bến Tre",
+      "biography": "Nghệ sĩ Nhân dân Lệ Thủy (sinh 1948), quê Bến Tre, là một trong những giọng ca cải lương hay nhất mọi thời đại. Bà nổi tiếng với giọng hát trong sáng, truyền cảm và đa dạng vai diễn từ lịch sử đến hiện đại.",
+      "biography_simple": "Bà Lệ Thủy quê Bến Tre, hát cải lương rất hay, giọng trong và ngọt. Bà diễn nhiều vai khác nhau đều giỏi.",
+      "notable_works": [],
+      "related_sites": [],
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh"]
+    },
+    {
+      "id": "minh-vuong",
+      "name": "Minh Vương",
+      "birth_year": 1946,
+      "death_year": null,
+      "gender": "male",
+      "province_of_origin": "Sóc Trăng",
+      "biography": "Nghệ sĩ Nhân dân Minh Vương (sinh 1946), quê Sóc Trăng, được mệnh danh là 'Hoàng đế cải lương' với giọng ca trầm ấm, mạnh mẽ. Ông nổi tiếng với vai diễn anh hùng lịch sử và lãng mạn.",
+      "biography_simple": "Ông Minh Vương quê Sóc Trăng, được gọi là 'Hoàng đế cải lương'. Giọng hát ông mạnh và ấm, diễn rất hào hùng.",
+      "notable_works": [],
+      "related_sites": [],
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh"]
+    },
+    {
+      "id": "ngoc-giau",
+      "name": "Ngọc Giàu",
+      "birth_year": 1945,
+      "death_year": null,
+      "gender": "female",
+      "province_of_origin": "Long An",
+      "biography": "Nghệ sĩ Nhân dân Ngọc Giàu (sinh 1945), quê Long An, là nghệ sĩ đa tài của sân khấu cải lương và điện ảnh. Bà nổi tiếng với khả năng diễn hài và bi kịch xuất sắc, được khán giả nhiều thế hệ yêu mến.",
+      "biography_simple": "Bà Ngọc Giàu quê Long An, diễn cải lương, phim ảnh đều hay. Bà diễn hài rất vui mà diễn buồn cũng rất cảm động.",
+      "notable_works": [],
+      "related_sites": [],
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh"]
+    },
+    {
+      "id": "viet-huong-tai-tu",
+      "name": "Ba Vân",
+      "birth_year": 1908,
+      "death_year": 1988,
+      "gender": "male",
+      "province_of_origin": "Cần Thơ",
+      "biography": "Nghệ sĩ Nhân dân Ba Vân (1908-1988), quê Cần Thơ, là một trong những nghệ sĩ tiên phong của sân khấu cải lương. Ông nổi tiếng với các vai hề và vai kép lão, đóng góp to lớn cho sự phát triển ban đầu của cải lương.",
+      "biography_simple": "Ông Ba Vân quê Cần Thơ, là một trong những nghệ sĩ cải lương đầu tiên. Ông diễn vai hề rất hay và vui.",
+      "notable_works": [],
+      "related_sites": [],
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh", "Bách khoa toàn thư Việt Nam"]
+    },
+    {
+      "id": "nam-hung",
+      "name": "Năm Châu",
+      "birth_year": 1906,
+      "death_year": 1977,
+      "gender": "male",
+      "province_of_origin": "An Giang",
+      "biography": "Nghệ sĩ Nhân dân Năm Châu (1906-1977), quê An Giang, là nhà cải cách vĩ đại của sân khấu cải lương. Ông đưa nghệ thuật đạo diễn hiện đại vào cải lương, nâng cao tính chuyên nghiệp và nghệ thuật của loại hình này.",
+      "biography_simple": "Ông Năm Châu quê An Giang, là người đã làm cho cải lương trở nên chuyên nghiệp hơn. Ông được coi là bậc thầy cải lương.",
+      "notable_works": [],
+      "related_sites": [],
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh", "Bách khoa toàn thư Việt Nam"]
+    }
+  ],
+  "pieces": [
+    {
+      "id": "da-co-hoai-lang",
+      "title": "Dạ cổ hoài lang",
+      "composer_id": "cao-van-lau",
+      "year": 1919,
+      "description": "Dạ cổ hoài lang (Nghe tiếng trống đêm nhớ chồng) là bản nhạc do Cao Văn Lầu sáng tác năm 1919 tại Bạc Liêu, ban đầu gồm 20 câu nhịp đôi. Đây là tiền thân của bài Vọng cổ - bản nhạc quan trọng nhất trong nghệ thuật cải lương. Bài hát kể về nỗi nhớ nhung của người vợ khi chồng đi xa.",
+      "description_simple": "Bài hát buồn về người vợ nhớ chồng đi xa. Nhạc sĩ Cao Văn Lầu viết năm 1919 ở Bạc Liêu. Bài này sau trở thành bài Vọng cổ nổi tiếng.",
+      "cultural_significance": "Là viên gạch nền tảng của cải lương. Từ 20 câu nhịp đôi ban đầu, bài được phát triển thành nhịp tư, nhịp tám, rồi nhịp 16, nhịp 32, nhịp 64 - tạo nên bài Vọng cổ hoàn chỉnh.",
+      "related_sites": ["nha-hat-cao-van-lau", "khu-luu-niem-nhac-si-cao-van-lau"],
+      "sources": ["Viện Nghiên cứu Văn hóa Nghệ thuật Việt Nam", "Sở Văn hóa tỉnh Bạc Liêu"]
+    },
+    {
+      "id": "vong-co",
+      "title": "Vọng cổ",
+      "composer_id": "cao-van-lau",
+      "year": 1920,
+      "description": "Vọng cổ (Nhớ xưa) phát triển từ bản Dạ cổ hoài lang, là bài ca quan trọng nhất và được xem là 'linh hồn' của cải lương. Bài có 6 câu, mỗi câu chia thành nhiều nhịp (từ nhịp 16 đến nhịp 64). Mọi nghệ sĩ cải lương đều phải thành thạo Vọng cổ.",
+      "description_simple": "Vọng cổ là bài hát quan trọng nhất trong cải lương, ai hát cải lương cũng phải biết. Bài có 6 câu, nghe rất hay và buồn.",
+      "cultural_significance": "Được ví như 'linh hồn' của cải lương. Không có Vọng cổ thì không có cải lương. Bài Vọng cổ xuất hiện trong hầu hết mọi vở cải lương.",
+      "related_sites": ["nha-hat-cao-van-lau"],
+      "sources": ["Viện Nghiên cứu Văn hóa Nghệ thuật Việt Nam"]
+    },
+    {
+      "id": "tinh-anh-ban-chieu",
+      "title": "Tình anh bán chiếu",
+      "composer_id": null,
+      "year": 1960,
+      "description": "Tình anh bán chiếu là vở cải lương kinh điển do soạn giả Viễn Châu viết, kể về chuyện tình lãng mạn của anh bán chiếu nghèo. Vở diễn gắn liền với tên tuổi Nghệ sĩ Út Trà Ôn.",
+      "description_simple": "Vở cải lương nổi tiếng về anh bán chiếu nghèo yêu cô gái đẹp. Nghệ sĩ Út Trà Ôn hát vở này rất hay.",
+      "cultural_significance": "Một trong những vở cải lương được yêu thích nhất mọi thời đại, đại diện cho đề tài tình cảm bình dân của cải lương.",
+      "related_sites": [],
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh"]
+    },
+    {
+      "id": "lan-va-diep",
+      "title": "Lan và Điệp",
+      "composer_id": null,
+      "year": 1936,
+      "description": "Lan và Điệp là vở cải lương lãng mạn bi thương kinh điển, kể về mối tình éo le giữa Lan và Điệp. Vở diễn đã được trình diễn bởi nhiều thế hệ nghệ sĩ và luôn được khán giả yêu thích.",
+      "description_simple": "Vở cải lương buồn về tình yêu của hai người tên Lan và Điệp, yêu nhau mà không được ở bên nhau.",
+      "cultural_significance": "Vở cải lương kinh điển nhất về đề tài tình yêu, đã tồn tại gần 90 năm và vẫn được biểu diễn.",
+      "related_sites": [],
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh"]
+    },
+    {
+      "id": "doi-co-luu",
+      "title": "Đời cô Lựu",
+      "composer_id": null,
+      "year": 1960,
+      "description": "Đời cô Lựu là vở cải lương xã hội nổi tiếng, phản ánh cuộc sống khổ cực của người phụ nữ miền Nam trước 1975. Vở diễn gắn liền với tài năng của nhiều nghệ sĩ lớn.",
+      "description_simple": "Vở cải lương về cuộc đời buồn của cô Lựu, một người phụ nữ chịu nhiều khổ cực.",
+      "cultural_significance": "Tác phẩm tiêu biểu cho dòng cải lương xã hội, phản ánh hiện thực đời sống và thân phận người phụ nữ.",
+      "related_sites": [],
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh"]
+    },
+    {
+      "id": "ben-cau-det-lua",
+      "title": "Bên cầu dệt lụa",
+      "composer_id": null,
+      "year": 1976,
+      "description": "Bên cầu dệt lụa là vở cải lương lịch sử nổi tiếng, kể về chuyện tình giữa Quỳnh Nga và Trần Minh trong bối cảnh lịch sử phong kiến, ca ngợi lòng chung thủy và tình yêu đất nước.",
+      "description_simple": "Vở cải lương về chuyện tình đẹp thời xưa, ca ngợi lòng chung thủy và yêu nước.",
+      "cultural_significance": "Vở cải lương lịch sử được yêu thích nhất, đã được phát hành thành video và phim.",
+      "related_sites": [],
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh"]
+    },
+    {
+      "id": "tieng-trong-me-linh",
+      "title": "Tiếng trống Mê Linh",
+      "composer_id": null,
+      "year": 1977,
+      "description": "Tiếng trống Mê Linh là vở cải lương lịch sử ca ngợi cuộc khởi nghĩa của Hai Bà Trưng chống quân xâm lược. Vở diễn thể hiện tinh thần yêu nước và vai trò của phụ nữ Việt Nam trong lịch sử.",
+      "description_simple": "Vở cải lương về Hai Bà Trưng đánh giặc cứu nước. Thể hiện sức mạnh và lòng yêu nước của phụ nữ Việt Nam.",
+      "cultural_significance": "Tác phẩm tiêu biểu cho dòng cải lương lịch sử, khẳng định vai trò của phụ nữ.",
+      "related_sites": [],
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh"]
+    },
+    {
+      "id": "sau-ban-tang",
+      "title": "Sầu bạn tang",
+      "composer_id": null,
+      "year": 1950,
+      "description": "Các bài bản tổ (bài bản gốc) của đờn ca tài tử gồm 20 bản tổ chia thành 3 Nam, 6 Bắc, 4 Oán và 7 bài nhạc lễ. Đây là nền tảng âm nhạc cho cải lương.",
+      "description_simple": "Đờn ca tài tử có 20 bài gốc chia thành nhiều loại. Đây là nền tảng âm nhạc cho cải lương.",
+      "cultural_significance": "Hệ thống 20 bản tổ là di sản phi vật thể quan trọng, được UNESCO công nhận năm 2013.",
+      "related_sites": ["lang-tai-tu-my-tho"],
+      "sources": ["UNESCO", "Viện Nghiên cứu Văn hóa Nghệ thuật Việt Nam"]
+    }
+  ],
+  "terminology": [
+    {
+      "term": "Vọng cổ",
+      "definition": "Bài ca quan trọng nhất trong cải lương, phát triển từ bản Dạ cổ hoài lang. Có 6 câu, mỗi câu có nhiều nhịp. Mọi nghệ sĩ cải lương đều phải biết hát Vọng cổ.",
+      "definition_simple": "Bài hát quan trọng nhất trong cải lương. Ai hát cải lương cũng phải thuộc bài này.",
+      "sources": ["Viện Nghiên cứu Văn hóa Nghệ thuật Việt Nam"]
+    },
+    {
+      "term": "Đờn ca tài tử",
+      "definition": "Nghệ thuật trình diễn âm nhạc truyền thống của Nam Bộ, kết hợp đàn và ca. Được UNESCO công nhận là Di sản văn hóa phi vật thể đại diện của nhân loại năm 2013. Đây là tiền thân của cải lương.",
+      "definition_simple": "Nhạc truyền thống miền Nam, kết hợp đàn và hát. Được cả thế giới công nhận là di sản quý năm 2013.",
+      "sources": ["UNESCO", "Viện Nghiên cứu Văn hóa Nghệ thuật Việt Nam"]
+    },
+    {
+      "term": "Bài bản tổ",
+      "definition": "Hệ thống 20 bài gốc của đờn ca tài tử, chia thành 3 Nam (buồn), 6 Bắc (vui), 4 Oán (ai oán) và 7 bài nhạc lễ. Đây là nền tảng âm nhạc cho cả đờn ca tài tử và cải lương.",
+      "definition_simple": "20 bài hát gốc cổ nhất, chia thành bài buồn, bài vui và bài ai oán.",
+      "sources": ["Viện Nghiên cứu Văn hóa Nghệ thuật Việt Nam"]
+    },
+    {
+      "term": "Kép",
+      "definition": "Vai nam trong cải lương. Kép chính là nhân vật nam chính, kép phụ là nhân vật nam phụ. Kép độc là vai phản diện nam.",
+      "definition_simple": "Người đóng vai nam trong cải lương.",
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh"]
+    },
+    {
+      "term": "Đào",
+      "definition": "Vai nữ trong cải lương. Đào chính là nhân vật nữ chính, đào phụ là nhân vật nữ phụ. Đào thương là vai nữ bi kịch.",
+      "definition_simple": "Người đóng vai nữ trong cải lương.",
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh"]
+    },
+    {
+      "term": "Tuồng",
+      "definition": "Kịch bản cải lương, tức là câu chuyện được viết ra để diễn trên sân khấu. Soạn giả là người viết tuồng.",
+      "definition_simple": "Kịch bản hay câu chuyện của vở cải lương.",
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh"]
+    },
+    {
+      "term": "Soạn giả",
+      "definition": "Người viết kịch bản (tuồng) cải lương. Các soạn giả nổi tiếng gồm Viễn Châu, Hà Triều - Hoa Phượng, Trần Hữu Trang.",
+      "definition_simple": "Người viết kịch bản cho vở cải lương.",
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh"]
+    },
+    {
+      "term": "Guitar phím lõm",
+      "definition": "Cây guitar được cải biến bằng cách khoét lõm các phím đàn, tạo ra âm thanh rung đặc trưng phù hợp với nhạc tài tử và cải lương. Đây là nhạc cụ đặc trưng nhất của âm nhạc Nam Bộ.",
+      "definition_simple": "Cây guitar đặc biệt được sửa phím để tạo âm thanh đặc trưng cho nhạc cải lương.",
+      "sources": ["Viện Nghiên cứu Văn hóa Nghệ thuật Việt Nam"]
+    },
+    {
+      "term": "Dù kê",
+      "definition": "Nghệ thuật sân khấu kịch hát truyền thống của người Khmer Nam Bộ, có ảnh hưởng qua lại với cải lương. Sự giao thoa giữa Dù kê và cải lương thể hiện sự hòa hợp văn hóa đa dân tộc.",
+      "definition_simple": "Loại kịch hát của người Khmer ở miền Tây, giống như cải lương của người Kinh.",
+      "sources": ["Viện Nghiên cứu Văn hóa Nghệ thuật Việt Nam"]
+    },
+    {
+      "term": "Giải Thanh Tâm",
+      "definition": "Giải thưởng sân khấu cải lương uy tín nhất miền Nam trước 1975, do nhà báo Thanh Tâm tổ chức từ 1958. Nhiều nghệ sĩ lớn như Thanh Nga, Bạch Tuyết, Lệ Thủy đều từng đoạt giải này.",
+      "definition_simple": "Giải thưởng cải lương nổi tiếng nhất ngày xưa, dành cho nghệ sĩ giỏi nhất.",
+      "sources": ["Hội Sân khấu TP. Hồ Chí Minh"]
+    }
+  ]
+}

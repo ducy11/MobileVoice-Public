@@ -1,0 +1,97 @@
+"""
+MobileVoice Backend - Chat API Endpoints (Text-only)
+Enhanced with knowledge grounding, robustness, and explainability.
+"""
+from fastapi import APIRouter, HTTPException
+
+from app.core.logging import logger
+from app.schemas.voice import ChatRequest, ChatResponse, ErrorResponse, ExplainabilityInfo, SourceCitation
+from app.services.llm_service import llm_service
+from app.services.knowledge_service import knowledge_service
+from app.services.robustness_service import robustness_service
+from app.services.accessibility_service import accessibility_service
+from app.services.explainability_service import explainability_service
+
+router = APIRouter(prefix="/chat", tags=["chat"])
+
+
+@router.post(
+    "/message",
+    response_model=ChatResponse,
+    responses={500: {"model": ErrorResponse}},
+    summary="Text Chat",
+    description="Send a text message to the AI assistant with knowledge grounding and explainability",
+)
+async def chat_message(request: ChatRequest):
+    """Send a text message and get an AI response with explainability metadata."""
+    try:
+        mode = request.mode or "normal"
+
+        safety_result = robustness_service.sanitize_input(request.message)
+
+        if not safety_result.is_safe:
+            explanation = explainability_service.build_explanation(
+                query=request.message,
+                safety_result=safety_result,
+                mode=mode,
+            )
+            return ChatResponse(
+                response="Xin lỗi, tôi chỉ có thể trả lời về nghệ thuật Cải lương và du lịch miền Tây Nam Bộ. Bạn có muốn tìm hiểu về điểm du lịch hoặc nghệ sĩ cải lương không?",
+                model="",
+                explainability=ExplainabilityInfo(
+                    confidence="blocked",
+                    safety_flags=explanation.safety_flags,
+                    mode_applied=mode,
+                    reasoning_summary="Phát hiện nội dung không an toàn. Câu trả lời mặc định được sử dụng.",
+                ),
+                mode=mode,
+            )
+
+        knowledge_context = knowledge_service.get_context_for_prompt(
+            query=safety_result.cleaned_text,
+            mode=mode,
+        )
+
+        base_prompt = accessibility_service.get_system_prompt(mode)
+        safe_prompt = robustness_service.build_safe_system_prompt(
+            base_prompt=base_prompt,
+            knowledge_context=knowledge_context.context_text,
+            mode=mode,
+            bias_guidelines=knowledge_service.get_bias_guidelines(),
+        )
+
+        response = await llm_service.generate_response(
+            user_message=safety_result.cleaned_text,
+            conversation_history=request.conversation_history,
+            system_prompt=safe_prompt,
+        )
+
+        if mode == "simple":
+            response = accessibility_service.simplify_response(response)
+
+        explanation = explainability_service.build_explanation(
+            query=request.message,
+            knowledge_context=knowledge_context,
+            safety_result=safety_result,
+            mode=mode,
+            response_text=response,
+        )
+
+        return ChatResponse(
+            response=response,
+            model=llm_service.model_used,
+            explainability=ExplainabilityInfo(
+                sources=[SourceCitation(**s) for s in explanation.sources],
+                knowledge_used=explanation.knowledge_used,
+                confidence=explanation.confidence,
+                safety_flags=explanation.safety_flags,
+                mode_applied=explanation.mode_applied,
+                reasoning_summary=explanation.reasoning_summary,
+            ),
+            mode=mode,
+        )
+
+    except Exception as e:
+        logger.error(f"Chat error: {e}", exc_info=True)
+        status_code = 503 if isinstance(e, RuntimeError) else 500
+        raise HTTPException(status_code=status_code, detail=str(e))
