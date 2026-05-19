@@ -1,0 +1,2 @@
+0000000000000000000000000000000000000000 c6541aff5df8dac264ce37158c9814442cfd2973 tuph <tuph@bsr.com.vn> 1778636467 +0700	commit (initial): Initial commit
+c6541aff5df8dac264ce37158c9814442cfd2973 8b0aee35ae865fb1c4a8b0bafcae4418f61bb21e tuph <tuph@bsr.com.vn> 1779084355 +0700	commit: feat: add API service, chat store, and TypeScript interfaces for voice processing application

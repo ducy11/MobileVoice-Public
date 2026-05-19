@@ -1,0 +1,5 @@
+feat: add API service, chat store, and TypeScript interfaces for voice processing application
+
+- Implemented ApiService for handling HTTP requests to the FastAPI backend, including methods for health checks, voice processing, audio transcription, speech synthesis, and chat messaging.
+- Created a Zustand-based chat store to manage conversation state, recording status, and application settings.
+- Defined TypeScript interfaces for chat messages, voice processing responses, transcription responses, synthesis responses, health checks, recording states, and application settings.
