@@ -103,12 +103,21 @@ class VoicePipeline:
 
         # Step 5: LLM Response
         logger.info("[5/6] Generating AI response...")
-        ai_response = await llm_service.generate_response(
+        raw_ai_response = await llm_service.generate_response(
             user_message=safety_result.cleaned_text,
             conversation_history=conversation_history,
             system_prompt=safe_prompt,
         )
-        logger.info(f'[5/6] AI response: "{ai_response[:100]}..."')
+        logger.info(f'[5/6] AI response: "{raw_ai_response[:100]}..."')
+
+        # Parse suggested questions
+        ai_response = raw_ai_response
+        suggested_questions = []
+        if "[SUGGESTIONS]" in raw_ai_response:
+            parts = raw_ai_response.split("[SUGGESTIONS]")
+            ai_response = parts[0].strip()
+            suggestions_text = parts[1].strip()
+            suggested_questions = [q.strip() for q in suggestions_text.split("|") if q.strip()]
 
         # Post-process for accessibility
         if mode == "simple":
@@ -154,6 +163,7 @@ class VoicePipeline:
             ),
             knowledge_used=explanation.knowledge_used,
             mode=mode,
+            suggested_questions=suggested_questions,
         )
 
 

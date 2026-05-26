@@ -60,11 +60,19 @@ async def chat_message(request: ChatRequest):
             bias_guidelines=knowledge_service.get_bias_guidelines(),
         )
 
-        response = await llm_service.generate_response(
+        raw_response = await llm_service.generate_response(
             user_message=safety_result.cleaned_text,
             conversation_history=request.conversation_history,
             system_prompt=safe_prompt,
         )
+
+        response = raw_response
+        suggested_questions = []
+        if "[SUGGESTIONS]" in raw_response:
+            parts = raw_response.split("[SUGGESTIONS]")
+            response = parts[0].strip()
+            suggestions_text = parts[1].strip()
+            suggested_questions = [q.strip() for q in suggestions_text.split("|") if q.strip()]
 
         if mode == "simple":
             response = accessibility_service.simplify_response(response)
@@ -89,6 +97,7 @@ async def chat_message(request: ChatRequest):
                 reasoning_summary=explanation.reasoning_summary,
             ),
             mode=mode,
+            suggested_questions=suggested_questions,
         )
 
     except Exception as e:

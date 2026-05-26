@@ -157,7 +157,7 @@ class ApiService {
   async sendChatMessage(
     message: string,
     history: ChatMessage[] = []
-  ): Promise<string> {
+  ): Promise<import("@/types").ChatResponse> {
     const response = await this.client.post(API_ENDPOINTS.CHAT_MESSAGE, {
       message,
       conversation_history: history.map((m) => ({
@@ -165,7 +165,7 @@ class ApiService {
         content: m.content,
       })),
     });
-    return response.data.response;
+    return response.data;
   }
 }
 

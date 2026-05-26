@@ -9,6 +9,7 @@ export interface ChatMessage {
   audioUrl?: string;
   timestamp: Date;
   isPlaying?: boolean;
+  suggestedQuestions?: string[];
 }
 
 export interface VoiceProcessResponse {
@@ -17,12 +18,20 @@ export interface VoiceProcessResponse {
   audio_url: string;
   audio_duration_seconds: number;
   model_used: string;
+  suggested_questions?: string[];
 }
 
 export interface TranscriptionResponse {
   text: string;
   language: string;
   duration_seconds: number;
+}
+
+export interface ChatResponse {
+  response: string;
+  model: string;
+  mode: string;
+  suggested_questions?: string[];
 }
 
 export interface SynthesizeResponse {

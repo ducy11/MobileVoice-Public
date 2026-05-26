@@ -133,6 +133,14 @@ class RobustnessService:
                 "[/CHẾ ĐỘ ĐƠN GIẢN]"
             )
 
+        parts.append(
+            "\n\n[GỢI Ý CÂU HỎI TIẾP THEO]\n"
+            "Ở cuối câu trả lời, bạn bắt buộc phải đưa ra 1-2 câu hỏi tiếp theo mà người dùng có thể hỏi, dựa trên nội dung bạn vừa trả lời và tri thức bạn có.\n"
+            "Định dạng bắt buộc ở dòng cuối cùng: [SUGGESTIONS] Câu hỏi 1 | Câu hỏi 2\n"
+            "Ví dụ: [SUGGESTIONS] Di tích này nằm ở đâu? | Ai là người xây dựng?\n"
+            "[/GỢI Ý CÂU HỎI TIẾP THEO]"
+        )
+
         return "".join(parts)
 
 

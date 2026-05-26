@@ -12,6 +12,8 @@ import {
   Platform,
   Animated,
   Easing,
+  TextInput,
+  TouchableOpacity,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -26,6 +28,7 @@ export default function VoiceChatScreen() {
   const insets = useSafeAreaInsets();
   const flatListRef = useRef<FlatList>(null);
   const fadeAnim = useRef(new Animated.Value(0)).current;
+  const [inputText, setInputText] = React.useState("");
 
   const {
     messages,
@@ -36,6 +39,7 @@ export default function VoiceChatScreen() {
     toggleRecording,
     playAudio,
     stopPlayback,
+    sendTextMessage,
   } = useVoiceChat();
 
   const { statusText, isConnected } = useChatStore();
@@ -62,6 +66,15 @@ export default function VoiceChatScreen() {
   const handlePlayAudio = (audioUrl: string, messageId: string) => {
     playAudio(audioUrl, messageId);
   };
+
+  const handleSendText = (text: string) => {
+    if (!text.trim()) return;
+    if (recordingState === "processing" || recordingState === "recording") return;
+    sendTextMessage(text);
+    setInputText("");
+  };
+
+  const lastMessage = messages.length > 0 ? messages[messages.length - 1] : null;
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
@@ -132,6 +145,30 @@ export default function VoiceChatScreen() {
         )}
       </KeyboardAvoidingView>
 
+      {/* Suggested Questions */}
+      {lastMessage?.role === "assistant" &&
+        lastMessage.suggestedQuestions &&
+        lastMessage.suggestedQuestions.length > 0 && (
+          <View style={styles.suggestionsContainer}>
+            <Text style={styles.suggestionsTitle}>Có thể bạn muốn hỏi:</Text>
+            <FlatList
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              data={lastMessage.suggestedQuestions}
+              keyExtractor={(item, index) => index.toString()}
+              renderItem={({ item }) => (
+                <TouchableOpacity
+                  style={styles.suggestionChip}
+                  onPress={() => handleSendText(item)}
+                >
+                  <Text style={styles.suggestionText}>{item}</Text>
+                </TouchableOpacity>
+              )}
+              contentContainerStyle={styles.suggestionsList}
+            />
+          </View>
+        )}
+
       {/* Bottom Control Area */}
       <Animated.View
         style={[
@@ -142,6 +179,28 @@ export default function VoiceChatScreen() {
           },
         ]}
       >
+        {/* Text Input Row */}
+        <View style={styles.textInputContainer}>
+          <TextInput
+            style={styles.textInput}
+            value={inputText}
+            onChangeText={setInputText}
+            placeholder="Hoặc nhập câu hỏi..."
+            placeholderTextColor="rgba(255, 255, 255, 0.4)"
+            onSubmitEditing={() => handleSendText(inputText)}
+            editable={recordingState === "idle" || recordingState === "error" || recordingState === "playing"}
+            returnKeyType="send"
+          />
+          {inputText.trim().length > 0 && (
+            <TouchableOpacity
+              style={styles.sendButton}
+              onPress={() => handleSendText(inputText)}
+            >
+              <Text style={styles.sendButtonText}>Gửi</Text>
+            </TouchableOpacity>
+          )}
+        </View>
+
         {/* Waveform */}
         <View style={styles.waveformContainer}>
           <WaveformVisualizer
@@ -302,5 +361,64 @@ const styles = StyleSheet.create({
     color: "rgba(255, 255, 255, 0.4)",
     marginTop: 4,
     marginBottom: 8,
+  },
+  textInputContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    width: "100%",
+    paddingHorizontal: 16,
+    marginBottom: 8,
+  },
+  textInput: {
+    flex: 1,
+    backgroundColor: "rgba(255, 255, 255, 0.05)",
+    borderRadius: 20,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    color: "#FFFFFF",
+    fontSize: 14,
+    borderWidth: 1,
+    borderColor: "rgba(108, 92, 231, 0.2)",
+  },
+  sendButton: {
+    marginLeft: 12,
+    backgroundColor: "#6C5CE7",
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 20,
+  },
+  sendButtonText: {
+    color: "#FFFFFF",
+    fontWeight: "bold",
+    fontSize: 14,
+  },
+  suggestionsContainer: {
+    paddingHorizontal: 16,
+    paddingBottom: 12,
+    paddingTop: 8,
+    borderTopWidth: 1,
+    borderTopColor: "rgba(108, 92, 231, 0.1)",
+    backgroundColor: "rgba(10, 10, 26, 0.95)",
+  },
+  suggestionsTitle: {
+    color: "rgba(255, 255, 255, 0.6)",
+    fontSize: 12,
+    marginBottom: 8,
+  },
+  suggestionsList: {
+    gap: 8,
+  },
+  suggestionChip: {
+    backgroundColor: "rgba(108, 92, 231, 0.15)",
+    borderWidth: 1,
+    borderColor: "rgba(108, 92, 231, 0.3)",
+    borderRadius: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    marginRight: 8,
+  },
+  suggestionText: {
+    color: "#A29BFE",
+    fontSize: 13,
   },
 });

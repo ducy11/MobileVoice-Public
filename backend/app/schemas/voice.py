@@ -48,6 +48,7 @@ class ChatResponse(BaseModel):
     model: str = ""
     explainability: Optional[ExplainabilityInfo] = None
     mode: str = "normal"
+    suggested_questions: Optional[List[str]] = None
 
 
 class SynthesizeRequest(BaseModel):
@@ -79,6 +80,7 @@ class VoiceProcessResponse(BaseModel):
     explainability: Optional[ExplainabilityInfo] = None
     knowledge_used: Optional[List[str]] = None
     mode: str = "normal"
+    suggested_questions: Optional[List[str]] = None
 
 
 class ErrorResponse(BaseModel):

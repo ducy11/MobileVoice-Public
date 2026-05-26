@@ -74,6 +74,7 @@ export function useVoiceChat() {
         role: "assistant",
         content: response.ai_response,
         audioUrl: response.audio_url,
+        suggestedQuestions: response.suggested_questions,
       });
 
       // Auto-play if enabled
@@ -83,7 +84,7 @@ export function useVoiceChat() {
         await playAudio(response.audio_url, aiMsgId);
       } else {
         setRecordingState("idle");
-        setStatusText("Nhấn để nói");
+        setStatusText("Nhấn để nói hoặc nhập tin nhắn");
       }
     } catch (error: any) {
       console.error("Voice processing failed:", error);
@@ -104,7 +105,7 @@ export function useVoiceChat() {
       // Reset after 3 seconds
       setTimeout(() => {
         setRecordingState("idle");
-        setStatusText("Nhấn để nói");
+        setStatusText("Nhấn để nói hoặc nhập tin nhắn");
       }, 3000);
     }
   }, [
@@ -116,6 +117,59 @@ export function useVoiceChat() {
     setStatusText,
     settings,
   ]);
+
+  /** Send a text message when voice is not working */
+  const sendTextMessage = useCallback(async (text: string) => {
+    try {
+      // Stop any playing audio
+      await stopPlayback();
+      
+      setRecordingState("processing");
+      setStatusText("Đang xử lý...");
+
+      // Add user message
+      addMessage({
+        role: "user",
+        content: text,
+      });
+
+      // Send to backend
+      const response = await apiService.sendChatMessage(
+        text,
+        messages.slice(-10)
+      );
+
+      // Add AI response
+      addMessage({
+        role: "assistant",
+        content: response.response,
+        suggestedQuestions: response.suggested_questions,
+      });
+
+      setRecordingState("idle");
+      setStatusText("Nhấn để nói hoặc nhập tin nhắn");
+    } catch (error: any) {
+      console.error("Text processing failed:", error);
+      setRecordingState("error");
+
+      const errorMessage =
+        error.response?.data?.detail ||
+        error.message ||
+        "Không thể kết nối server";
+      setStatusText(`Lỗi: ${errorMessage}`);
+
+      // Add error message to chat
+      addMessage({
+        role: "assistant",
+        content: `⚠️ Lỗi: ${errorMessage}`,
+      });
+
+      setTimeout(() => {
+        setRecordingState("idle");
+        setStatusText("Nhấn để nói hoặc nhập tin nhắn");
+      }, 3000);
+    }
+  }, [messages, addMessage, setRecordingState, setStatusText, stopPlayback]);
 
   /** Play audio response from the server */
   const playAudio = useCallback(
@@ -197,5 +251,6 @@ export function useVoiceChat() {
     toggleRecording,
     playAudio,
     stopPlayback,
+    sendTextMessage,
   };
 }
