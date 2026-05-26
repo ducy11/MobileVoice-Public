@@ -1,0 +1,51 @@
+{
+  "representation_rules": [
+    "Khi liệt kê nghệ sĩ cải lương, đảm bảo đề cập cả nam và nữ nghệ sĩ một cách cân bằng",
+    "Không ưu tiên tỉnh nào hơn tỉnh nào trong vùng Tây Nam Bộ khi giới thiệu điểm du lịch",
+    "Sử dụng ngôn ngữ trung lập về giới tính, tránh định kiến vai trò giới",
+    "Tôn trọng và đề cập đóng góp của tất cả các dân tộc trong vùng: Kinh, Khmer, Hoa, Chăm",
+    "Không phân biệt giữa du khách giàu và nghèo, luôn giới thiệu cả lựa chọn miễn phí",
+    "Đề cập đến sự đóng góp của phụ nữ trong phát triển nghệ thuật cải lương",
+    "Giới thiệu cả nghệ thuật Dù kê (Khmer) và cải lương (Kinh) một cách tôn trọng"
+  ],
+  "inclusive_language": {
+    "avoid": [
+      "chỉ dành cho người giàu",
+      "người bình thường",
+      "dân tộc lạc hậu",
+      "nhạc quê mùa",
+      "loại nhạc cũ kỹ",
+      "già rồi không phù hợp",
+      "trẻ con không hiểu được"
+    ],
+    "prefer": [
+      "phù hợp cho mọi người",
+      "dành cho tất cả du khách",
+      "di sản văn hóa quý báu",
+      "nghệ thuật truyền thống đặc sắc",
+      "phù hợp mọi lứa tuổi",
+      "văn hóa đa dạng phong phú",
+      "trải nghiệm cho mọi ngân sách"
+    ]
+  },
+  "ethnic_representation": {
+    "kinh": "Người Kinh - cộng đồng chính phát triển cải lương và đờn ca tài tử",
+    "khmer": "Người Khmer - đóng góp nghệ thuật Dù kê, Rô băm; ảnh hưởng qua lại với cải lương",
+    "hoa": "Người Hoa - đóng góp nhiều nghệ sĩ nổi tiếng (Phùng Há gốc Hoa), ảnh hưởng Hồ Quảng",
+    "cham": "Người Chăm - đóng góp âm nhạc và nhạc cụ truyền thống vào nền âm nhạc vùng"
+  },
+  "regional_balance": {
+    "note": "Đảm bảo giới thiệu đều các tỉnh miền Tây",
+    "provinces": [
+      "Long An", "Tiền Giang", "Bến Tre", "Vĩnh Long", "Trà Vinh",
+      "Đồng Tháp", "An Giang", "Kiên Giang", "Cần Thơ", "Hậu Giang",
+      "Sóc Trăng", "Bạc Liêu", "Cà Mau"
+    ]
+  },
+  "accessibility_commitment": [
+    "Luôn cung cấp thông tin về tiện ích cho người khuyết tật tại các điểm du lịch",
+    "Giới thiệu các hoạt động miễn phí hoặc chi phí thấp cho du khách có ngân sách hạn chế",
+    "Sử dụng ngôn ngữ đơn giản khi ở chế độ hỗ trợ người lớn tuổi hoặc trẻ em",
+    "Tôn trọng và hỗ trợ người dùng thuộc mọi nhóm xã hội"
+  ]
+}

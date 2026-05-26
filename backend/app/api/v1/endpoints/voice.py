@@ -34,7 +34,11 @@ router = APIRouter(prefix="/voice", tags=["voice"])
     response_model=VoiceProcessResponse,
     responses={400: {"model": ErrorResponse}, 500: {"model": ErrorResponse}},
     summary="Full Voice Pipeline",
+<<<<<<< HEAD
     description="Upload audio → STT → LLM → TTS → Return text + audio response",
+=======
+    description="Upload audio → STT → Sanitize → Knowledge → LLM → TTS → Return text + audio response",
+>>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
 )
 async def process_voice(
     file: UploadFile = File(..., description="Audio file (WAV, M4A, MP3, etc.)"),
@@ -42,6 +46,7 @@ async def process_voice(
         default=None,
         description="JSON array of previous messages [{role, content}]",
     ),
+<<<<<<< HEAD
 ):
     """Process voice input through the full pipeline."""
     try:
@@ -50,13 +55,30 @@ async def process_voice(
             raise HTTPException(status_code=400, detail="No audio file provided")
 
         # Read audio data
+=======
+    mode: str = Form(
+        default="normal",
+        description="Accessibility mode: 'normal' or 'simple' (for elderly/children)",
+    ),
+):
+    """Process voice input through the full pipeline."""
+    try:
+        if not file.filename:
+            raise HTTPException(status_code=400, detail="No audio file provided")
+
+>>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
         audio_data = await file.read()
         if len(audio_data) == 0:
             raise HTTPException(status_code=400, detail="Empty audio file")
 
+<<<<<<< HEAD
         logger.info(f"Voice process request: {file.filename} ({len(audio_data)} bytes)")
 
         # Parse conversation history if provided
+=======
+        logger.info(f"Voice process request: {file.filename} ({len(audio_data)} bytes), mode={mode}")
+
+>>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
         history = []
         if conversation_history:
             try:
@@ -65,11 +87,18 @@ async def process_voice(
             except (json.JSONDecodeError, ValueError) as e:
                 logger.warning(f"Failed to parse conversation history: {e}")
 
+<<<<<<< HEAD
         # Run the pipeline
+=======
+>>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
         result = await voice_pipeline.process(
             audio_data=audio_data,
             filename=file.filename,
             conversation_history=history,
+<<<<<<< HEAD
+=======
+            mode=mode,
+>>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
         )
 
         return result

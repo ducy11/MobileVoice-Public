@@ -124,7 +124,12 @@ class LLMService:
         conversation_history: List[ChatMessage] = None,
         system_prompt: Optional[str] = None,
     ) -> list[dict[str, str]]:
+<<<<<<< HEAD
         messages = [{"role": "system", "content": system_prompt or settings.SYSTEM_PROMPT}]
+=======
+        prompt = system_prompt or settings.SYSTEM_PROMPT
+        messages = [{"role": "system", "content": prompt}]
+>>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
 
         if conversation_history:
             for msg in conversation_history[-10:]:

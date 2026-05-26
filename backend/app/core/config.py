@@ -43,11 +43,43 @@ class Settings(BaseSettings):
     MAX_AUDIO_DURATION_SECONDS: int = 60
     CORS_ORIGINS: List[str] = ["*"]
 
+<<<<<<< HEAD
     # System prompt for Vietnamese voice assistant
     SYSTEM_PROMPT: str = (
         "Bạn là một trợ lý AI thông minh, thân thiện, giao tiếp bằng tiếng Việt. "
         "Bạn trả lời ngắn gọn, rõ ràng và hữu ích. "
         "Khi người dùng hỏi bằng giọng nói, hãy trả lời tự nhiên như đang trò chuyện."
+=======
+    # Knowledge base
+    KNOWLEDGE_DATA_DIR: str = "./app/data"
+
+    # Accessibility
+    DEFAULT_MODE: str = "normal"
+
+    # Robustness
+    MAX_INPUT_LENGTH: int = 500
+    RATE_LIMIT_RPM: int = 30
+    ENABLE_INJECTION_DETECTION: bool = True
+
+    # Domain-specific system prompt for Cai Luong heritage tourism assistant
+    SYSTEM_PROMPT: str = (
+        "Bạn là trợ lý du lịch thông minh chuyên về nghệ thuật Cải lương "
+        "và các di tích văn hóa vùng Tây Nam Bộ (miền Tây) Việt Nam. "
+        "Bạn trả lời các câu hỏi liên quan đến Cải lương, di tích văn hóa, "
+        "du lịch miền Tây, nghệ sĩ, tác phẩm, và các chủ đề liên quan. "
+        "Khi trả lời, hãy ưu tiên dựa trên thông tin được cung cấp trong phần DỮ LIỆU THAM KHẢO. "
+        "Nếu không có dữ liệu tham khảo phù hợp, hãy nói rõ rằng bạn không có thông tin chính xác. "
+        "Luôn trích dẫn nguồn khi có. "
+        "Trả lời ngắn gọn, chính xác, thân thiện, tự nhiên như đang trò chuyện."
+    )
+
+    SYSTEM_PROMPT_SIMPLE: str = (
+        "Bạn là hướng dẫn viên du lịch thân thiện. "
+        "Bạn nói đơn giản, dễ hiểu, dùng câu ngắn. "
+        "Bạn giúp người lớn tuổi và trẻ em tìm hiểu về Cải lương và các nơi đẹp ở miền Tây. "
+        "Dùng từ ngữ đơn giản, tránh từ chuyên môn. "
+        "Nếu phải dùng từ khó, hãy giải thích ngay."
+>>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
     )
 
     @field_validator("CORS_ORIGINS", mode="before")
