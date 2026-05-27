@@ -12,4 +12,4 @@ Minh bạch (Explainability) – AI giải thích thế nào? Có thể kiểm c
 
 
 Đề tài:
- Hệ thống trợ lý du lịch thông minh bằng giọng nói giới thiệu và quảng bá nghệ thuật Cải lương tại các điểm di sản mien Tây
+ Hệ thống trợ lý du lịch thông minh bằng giọng nói giới thiệu và quảng bá nghệ thuật Cải lương tại các điểm di sản miền Tây
