@@ -5,7 +5,7 @@
 // Change this to your backend server IP address
 // Use your laptop's local IP (e.g., 192.168.1.x) when testing on a physical device
 // Use localhost when testing on an emulator
-const DEV_API_URL = "http://10.0.0.192:8000";
+const DEV_API_URL = "http://192.168.231.147:8000";
 const PROD_API_URL = "https://api.mobilevoice.app";
 
 export const Config = {

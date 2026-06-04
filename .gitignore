@@ -85,3 +85,17 @@ Thumbs.db
 htmlcov/
 .pytest_cache/
 coverage/
+word_G14_DT19.docx
+docs/Bao_Cao_Tong_Ket.md
+scratch_word.txt
+generate_report.py
+docs/Bao_Cao_Tong_Ket.docx
+docs/Bao_Cao_Tong_Ket.pdf
+script.md
+docs/Bao_Cao_Do_An_CaiLuong.docx
+docs/generate_diagrams.py
+docs/diagrams/architecture.png
+docs/diagrams/diagrams.md
+docs/diagrams/rag_pipeline.png
+docs/diagrams/voice_pipeline.png
+.gitignore

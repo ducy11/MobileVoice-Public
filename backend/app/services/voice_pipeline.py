@@ -63,7 +63,12 @@ class VoicePipeline:
             )
             refusal = "Xin lỗi, tôi chỉ có thể trả lời về nghệ thuật Cải lương và du lịch miền Tây Nam Bộ. Bạn có muốn tìm hiểu về điểm du lịch hoặc nghệ sĩ cải lương không?"
 
-            audio_filename, audio_bytes, tts_duration = await tts_service.synthesize(refusal)
+            tts_config = accessibility_service.get_tts_config(mode)
+            audio_filename, audio_bytes, tts_duration = await tts_service.synthesize(
+                refusal,
+                length_scale=tts_config.get("length_scale", 1.0),
+                sentence_silence=tts_config.get("sentence_silence", 0.3),
+            )
 
             return VoiceProcessResponse(
                 transcript=transcript,
@@ -134,7 +139,12 @@ class VoicePipeline:
 
         # Step 7: Text-to-Speech
         logger.info("[6/6] Synthesizing speech (Piper TTS)...")
-        audio_filename, audio_bytes, tts_duration = await tts_service.synthesize(ai_response)
+        tts_config = accessibility_service.get_tts_config(mode)
+        audio_filename, audio_bytes, tts_duration = await tts_service.synthesize(
+            ai_response,
+            length_scale=tts_config.get("length_scale", 1.0),
+            sentence_silence=tts_config.get("sentence_silence", 0.3),
+        )
         audio_url = f"/api/v1/voice/audio/{audio_filename}"
         logger.info(f"[6/6] TTS audio: {audio_filename} ({tts_duration:.1f}s)")
 
