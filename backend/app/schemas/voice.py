@@ -1,11 +1,7 @@
 """
 MobileVoice Backend - Pydantic Schemas for Voice endpoints
 """
-<<<<<<< HEAD
-from typing import Optional, List
-=======
 from typing import Dict, Optional, List
->>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
 from pydantic import BaseModel
 
 
@@ -22,8 +18,6 @@ class ChatMessage(BaseModel):
     content: str
 
 
-<<<<<<< HEAD
-=======
 class SourceCitation(BaseModel):
     """A single source citation for explainability."""
     source_name: str
@@ -41,23 +35,17 @@ class ExplainabilityInfo(BaseModel):
     reasoning_summary: str = ""
 
 
->>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
 class ChatRequest(BaseModel):
     """Request for text-only chat."""
     message: str
     conversation_history: List[ChatMessage] = []
-<<<<<<< HEAD
-=======
     mode: str = "normal"  # "normal" or "simple"
->>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
 
 
 class ChatResponse(BaseModel):
     """Response from LLM service."""
     response: str
     model: str = ""
-<<<<<<< HEAD
-=======
     explainability: Optional[ExplainabilityInfo] = None
     mode: str = "normal"
     suggested_questions: Optional[List[str]] = None
@@ -90,14 +78,12 @@ class VoiceProcessResponse(BaseModel):
     audio_duration_seconds: float = 0.0
     # Metadata
     model_used: str = ""
-<<<<<<< HEAD
-=======
     # Explainability (optional, backward-compatible)
     explainability: Optional[ExplainabilityInfo] = None
     knowledge_used: Optional[List[str]] = None
     mode: str = "normal"
     suggested_questions: Optional[List[str]] = None
->>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
+
 
 
 class ErrorResponse(BaseModel):
@@ -114,8 +100,5 @@ class HealthResponse(BaseModel):
     llm_configured: bool = False
     llm_provider: str = ""
     llm_model: str = ""
-<<<<<<< HEAD
-=======
     knowledge_loaded: bool = False
     knowledge_stats: Optional[Dict] = None
->>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
