@@ -3,12 +3,14 @@ MobileVoice Backend - Text-to-Speech Service
 Uses Piper TTS for Vietnamese speech synthesis.
 """
 import io
+import re
 import shutil
+import struct
 import time
 import uuid
 import wave
 from pathlib import Path
-from typing import Any, Optional, Tuple
+from typing import Any, List, Optional, Tuple
 
 from app.core.config import settings
 from app.core.logging import logger
@@ -90,11 +92,32 @@ class TTSService:
     def is_loaded(self) -> bool:
         return self._piper_available
 
+    @staticmethod
+    def _split_sentences(text: str) -> List[str]:
+        """Split Vietnamese text into sentences for reliable TTS synthesis."""
+        parts = re.split(r'(?<=[.!?;:])\s+|(?<=\.)\s*\n', text)
+        sentences = []
+        for part in parts:
+            part = part.strip()
+            if not part:
+                continue
+            if len(part) > 200:
+                sub = re.split(r'[,\-–—]\s+', part)
+                for s in sub:
+                    s = s.strip()
+                    if s:
+                        sentences.append(s)
+            else:
+                sentences.append(part)
+        return sentences if sentences else [text]
+
     async def synthesize(
         self,
         text: str,
         voice: Optional[str] = None,
         speaker_id: Optional[int] = None,
+        length_scale: Optional[float] = None,
+        sentence_silence: Optional[float] = None,
     ) -> Tuple[str, bytes, float]:
         """
         Convert text to speech audio.
@@ -103,6 +126,8 @@ class TTSService:
             text: Vietnamese text to synthesize
             voice: Override voice model name
             speaker_id: Override speaker ID
+            length_scale: Speaking speed (>1.0 = slower)
+            sentence_silence: Pause between sentences in seconds
 
         Returns:
             Tuple of (audio_filename, audio_bytes, duration_seconds)
@@ -110,26 +135,27 @@ class TTSService:
         start_time = time.time()
         voice = voice or settings.TTS_VOICE
         speaker_id = speaker_id if speaker_id is not None else settings.TTS_SPEAKER_ID
+        length_scale = length_scale or 1.0
+        sentence_silence = sentence_silence or 0.3
 
-        # Generate unique filename
         audio_id = str(uuid.uuid4())[:8]
         audio_filename = f"tts_{audio_id}.wav"
         audio_path = self._output_dir / audio_filename
 
-        logger.debug(f"TTS synthesizing: {text[:100]}... (voice={voice})")
+        logger.debug(f"TTS synthesizing: {text[:100]}... (voice={voice}, length_scale={length_scale})")
 
         if self._piper_available:
             audio_bytes = await self._synthesize_with_piper(
-                text, str(audio_path), voice, speaker_id
+                text, str(audio_path), voice, speaker_id,
+                length_scale=length_scale,
+                sentence_silence=sentence_silence,
             )
         else:
-            # Fallback: generate silence with a message
             logger.warning("TTS not available, generating placeholder audio")
             audio_bytes = self._generate_silence(duration_seconds=1.0)
             with open(audio_path, "wb") as f:
                 f.write(audio_bytes)
 
-        # Calculate duration from WAV data
         duration = self._get_wav_duration(audio_bytes)
 
         elapsed = time.time() - start_time
@@ -147,10 +173,11 @@ class TTSService:
         output_path: str,
         voice: str,
         speaker_id: int,
+        length_scale: float = 1.0,
+        sentence_silence: float = 0.3,
     ) -> bytes:
-        """Synthesize using Piper TTS."""
+        """Synthesize using Piper TTS, splitting text into sentences for reliability."""
         try:
-            # Try Python package first
             from piper import PiperVoice, SynthesisConfig
 
             model_path = self._resolve_voice_model(voice)
@@ -160,24 +187,51 @@ class TTSService:
                 voice_model = PiperVoice.load(model_path)
                 self._voice_cache[cache_key] = voice_model
 
-            syn_config = SynthesisConfig(speaker_id=speaker_id)
+            syn_config = SynthesisConfig(
+                speaker_id=speaker_id,
+                length_scale=length_scale,
+                noise_scale=0.667,
+                noise_w_scale=0.8,
+            )
 
-            wav_params_set = False
+            sentences = self._split_sentences(text)
+            logger.debug(f"TTS split into {len(sentences)} sentence(s)")
+
+            sample_rate = None
+            sample_width = None
+            sample_channels = None
+            all_frames = bytearray()
+
+            for i, sentence in enumerate(sentences):
+                if not sentence.strip():
+                    continue
+                for audio_chunk in voice_model.synthesize(sentence, syn_config):
+                    if sample_rate is None:
+                        sample_rate = audio_chunk.sample_rate
+                        sample_width = audio_chunk.sample_width
+                        sample_channels = audio_chunk.sample_channels
+                    all_frames.extend(audio_chunk.audio_int16_bytes)
+
+                # Add silence between sentences (not after the last one)
+                if i < len(sentences) - 1 and sample_rate and sample_width:
+                    silence_samples = int(sample_rate * sentence_silence)
+                    silence_bytes = b'\x00' * (silence_samples * sample_width * (sample_channels or 1))
+                    all_frames.extend(silence_bytes)
+
+            if not sample_rate:
+                logger.warning("TTS produced no audio, generating silence fallback")
+                return self._generate_silence(1.0)
+
             with wave.open(output_path, "wb") as wav_file:
-                for audio_chunk in voice_model.synthesize(text, syn_config):
-                    if not wav_params_set:
-                        wav_file.setnchannels(audio_chunk.sample_channels)
-                        wav_file.setsampwidth(audio_chunk.sample_width)
-                        wav_file.setframerate(audio_chunk.sample_rate)
-                        wav_params_set = True
-
-                    wav_file.writeframes(audio_chunk.audio_int16_bytes)
+                wav_file.setnchannels(sample_channels or 1)
+                wav_file.setsampwidth(sample_width or 2)
+                wav_file.setframerate(sample_rate)
+                wav_file.writeframes(bytes(all_frames))
 
             with open(output_path, "rb") as f:
                 return f.read()
 
         except ImportError:
-            # Fall back to CLI
             return await self._synthesize_with_piper_cli(
                 text, output_path, voice, speaker_id
             )

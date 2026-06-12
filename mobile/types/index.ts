@@ -2,6 +2,21 @@
  * MobileVoice - TypeScript Interfaces
  */
 
+export interface SourceCitation {
+  source_name: string;
+  entity_type: string;
+  entity_id: string;
+}
+
+export interface ExplainabilityInfo {
+  sources: SourceCitation[];
+  knowledge_used: string[];
+  confidence: "grounded" | "generated" | "blocked";
+  safety_flags: string[];
+  mode_applied: string;
+  reasoning_summary: string;
+}
+
 export interface ChatMessage {
   id: string;
   role: "user" | "assistant";
@@ -10,6 +25,7 @@ export interface ChatMessage {
   timestamp: Date;
   isPlaying?: boolean;
   suggestedQuestions?: string[];
+  explainability?: ExplainabilityInfo;
 }
 
 export interface VoiceProcessResponse {
@@ -19,6 +35,7 @@ export interface VoiceProcessResponse {
   audio_duration_seconds: number;
   model_used: string;
   suggested_questions?: string[];
+  explainability?: ExplainabilityInfo;
 }
 
 export interface TranscriptionResponse {
@@ -32,6 +49,9 @@ export interface ChatResponse {
   model: string;
   mode: string;
   suggested_questions?: string[];
+  explainability?: ExplainabilityInfo;
+  audio_url?: string;
+  audio_duration_seconds?: number;
 }
 
 export interface SynthesizeResponse {

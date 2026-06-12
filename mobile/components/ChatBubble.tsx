@@ -2,7 +2,7 @@
  * MobileVoice - Chat Bubble Component
  * Displays user and AI messages with different styling.
  */
-import React from "react";
+import React, { useState } from "react";
 import { View, Text, Pressable, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { ChatMessage } from "@/types";
@@ -15,6 +15,14 @@ interface ChatBubbleProps {
 export function ChatBubble({ message, onPlayAudio }: ChatBubbleProps) {
   const isUser = message.role === "user";
   const hasAudio = !!message.audioUrl;
+  const [showSources, setShowSources] = useState(false);
+
+  const explainability = message.explainability;
+  const hasSources =
+    !isUser &&
+    explainability &&
+    explainability.sources &&
+    explainability.sources.length > 0;
 
   return (
     <View
@@ -36,12 +44,88 @@ export function ChatBubble({ message, onPlayAudio }: ChatBubbleProps) {
           isUser ? styles.userBubble : styles.assistantBubble,
         ]}
       >
+        {/* Confidence badge */}
+        {!isUser && explainability && (
+          <View style={styles.confidenceRow}>
+            <View
+              style={[
+                styles.confidenceBadge,
+                explainability.confidence === "grounded"
+                  ? styles.confidenceGrounded
+                  : explainability.confidence === "blocked"
+                  ? styles.confidenceBlocked
+                  : styles.confidenceGenerated,
+              ]}
+            >
+              <Ionicons
+                name={
+                  explainability.confidence === "grounded"
+                    ? "checkmark-circle"
+                    : explainability.confidence === "blocked"
+                    ? "close-circle"
+                    : "information-circle"
+                }
+                size={10}
+                color="#FFFFFF"
+              />
+              <Text style={styles.confidenceText}>
+                {explainability.confidence === "grounded"
+                  ? "Có nguồn tham khảo"
+                  : explainability.confidence === "blocked"
+                  ? "Bị chặn"
+                  : "Kiến thức chung"}
+              </Text>
+            </View>
+          </View>
+        )}
+
         {/* Message text */}
         <Text
           style={[styles.text, isUser ? styles.userText : styles.assistantText]}
         >
           {message.content}
         </Text>
+
+        {/* Sources */}
+        {hasSources && (
+          <Pressable
+            style={styles.sourcesToggle}
+            onPress={() => setShowSources(!showSources)}
+          >
+            <Ionicons
+              name={showSources ? "chevron-up" : "document-text-outline"}
+              size={14}
+              color="#A29BFE"
+            />
+            <Text style={styles.sourcesToggleText}>
+              {showSources
+                ? "Ẩn nguồn"
+                : `${explainability!.sources.length} nguồn tham khảo`}
+            </Text>
+          </Pressable>
+        )}
+
+        {hasSources && showSources && (
+          <View style={styles.sourcesList}>
+            {explainability!.sources.map((src, idx) => (
+              <View key={idx} style={styles.sourceItem}>
+                <Ionicons name="link-outline" size={12} color="#8B85C1" />
+                <Text style={styles.sourceText}>{src.source_name}</Text>
+                <Text style={styles.sourceType}>
+                  {src.entity_type === "site"
+                    ? "Di tích"
+                    : src.entity_type === "artist"
+                    ? "Nghệ sĩ"
+                    : src.entity_type === "piece"
+                    ? "Tác phẩm"
+                    : src.entity_type === "art_form"
+                    ? "Nghệ thuật"
+                    : "Thuật ngữ"}
+                </Text>
+              </View>
+            ))}
+          </View>
+        )}
 
         {/* Audio play button for AI responses */}
         {hasAudio && !isUser && (
@@ -165,6 +249,66 @@ const styles = StyleSheet.create({
   },
   audioButtonTextPlaying: {
     color: "#FFFFFF",
+  },
+  confidenceRow: {
+    flexDirection: "row",
+    marginBottom: 6,
+  },
+  confidenceBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 10,
+    gap: 4,
+  },
+  confidenceGrounded: {
+    backgroundColor: "rgba(46, 213, 115, 0.2)",
+  },
+  confidenceGenerated: {
+    backgroundColor: "rgba(255, 165, 2, 0.2)",
+  },
+  confidenceBlocked: {
+    backgroundColor: "rgba(255, 71, 87, 0.2)",
+  },
+  confidenceText: {
+    fontSize: 10,
+    color: "rgba(255, 255, 255, 0.7)",
+    fontWeight: "600",
+  },
+  sourcesToggle: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 8,
+    paddingVertical: 4,
+    gap: 6,
+  },
+  sourcesToggleText: {
+    fontSize: 12,
+    color: "#A29BFE",
+    fontWeight: "500",
+  },
+  sourcesList: {
+    marginTop: 4,
+    paddingTop: 6,
+    borderTopWidth: 1,
+    borderTopColor: "rgba(108, 92, 231, 0.15)",
+    gap: 4,
+  },
+  sourceItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+  },
+  sourceText: {
+    fontSize: 11,
+    color: "rgba(255, 255, 255, 0.6)",
+    flex: 1,
+  },
+  sourceType: {
+    fontSize: 10,
+    color: "rgba(108, 92, 231, 0.6)",
+    fontWeight: "500",
   },
   time: {
     fontSize: 10,

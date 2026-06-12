@@ -14,6 +14,7 @@ from app.services.llm_service import llm_service
 =======
 from app.schemas.voice import ChatRequest, ChatResponse, ErrorResponse, ExplainabilityInfo, SourceCitation
 from app.services.llm_service import llm_service
+from app.services.tts_service import tts_service
 from app.services.knowledge_service import knowledge_service
 from app.services.robustness_service import robustness_service
 from app.services.accessibility_service import accessibility_service
@@ -106,6 +107,21 @@ async def chat_message(request: ChatRequest):
             response_text=response,
         )
 
+        # TTS: synthesize response to audio
+        audio_url = ""
+        audio_duration = 0.0
+        if tts_service.is_loaded:
+            try:
+                tts_config = accessibility_service.get_tts_config(mode)
+                audio_filename, _, audio_duration = await tts_service.synthesize(
+                    response,
+                    length_scale=tts_config.get("length_scale", 1.0),
+                    sentence_silence=tts_config.get("sentence_silence", 0.3),
+                )
+                audio_url = f"/api/v1/voice/audio/{audio_filename}"
+            except Exception as e:
+                logger.warning(f"TTS failed for chat response: {e}")
+
         return ChatResponse(
             response=response,
             model=llm_service.model_used,
@@ -119,6 +135,8 @@ async def chat_message(request: ChatRequest):
             ),
             mode=mode,
             suggested_questions=suggested_questions,
+            audio_url=audio_url,
+            audio_duration_seconds=audio_duration,
         )
 >>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
 

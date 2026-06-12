@@ -61,7 +61,8 @@ class ChatResponse(BaseModel):
     explainability: Optional[ExplainabilityInfo] = None
     mode: str = "normal"
     suggested_questions: Optional[List[str]] = None
->>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
+    audio_url: str = ""
+    audio_duration_seconds: float = 0.0
 
 
 class SynthesizeRequest(BaseModel):
