@@ -7,10 +7,7 @@ from app.schemas.voice import HealthResponse
 from app.services.stt_service import stt_service
 from app.services.llm_service import llm_service
 from app.services.tts_service import tts_service
-<<<<<<< HEAD
-=======
 from app.services.knowledge_service import knowledge_service
->>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
 
 router = APIRouter(tags=["health"])
 
@@ -30,9 +27,6 @@ async def health_check():
         llm_configured=llm_service.is_configured,
         llm_provider=llm_service.provider,
         llm_model=llm_service.model_used,
-<<<<<<< HEAD
-=======
         knowledge_loaded=knowledge_service.is_loaded,
         knowledge_stats=knowledge_service.stats if knowledge_service.is_loaded else None,
->>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
     )

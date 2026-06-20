@@ -22,6 +22,7 @@ class LLMService:
         self._client: Optional[AzureOpenAI] = None
         self._async_client: Optional[AsyncAzureOpenAI] = None
         self._gemini_client: Optional[Any] = None
+        self._local_async_client: Optional[Any] = None
         self._configured = False
 
     def initialize(self):
@@ -33,11 +34,28 @@ class LLMService:
         try:
             if self._provider == "gemini":
                 self._initialize_gemini()
+            elif self._provider == "local":
+                self._initialize_local()
             else:
                 self._initialize_azure()
         except Exception as e:
             logger.error(f"Failed to initialize LLM service ({self._provider}): {e}")
             raise
+
+    def _initialize_local(self):
+        """Initialize Local Ollama/OpenAI-compatible client."""
+        base_url = settings.LOCAL_LLM_DEVICE if "http" in settings.LOCAL_LLM_DEVICE else "http://localhost:11434/v1"
+        model = settings.LOCAL_LLM_MODEL or "qwen2.5:7b"
+        
+        from openai import AsyncOpenAI
+        
+        self._local_async_client = AsyncOpenAI(
+            base_url=base_url,
+            api_key="local-no-key"
+        )
+        self._model_name = model
+        self._configured = True
+        logger.info(f"LLM service initialized: local (endpoint={base_url}, model={model})")
 
     def _initialize_azure(self):
         """Initialize Azure OpenAI clients."""
@@ -124,12 +142,8 @@ class LLMService:
         conversation_history: List[ChatMessage] = None,
         system_prompt: Optional[str] = None,
     ) -> list[dict[str, str]]:
-<<<<<<< HEAD
-        messages = [{"role": "system", "content": system_prompt or settings.SYSTEM_PROMPT}]
-=======
         prompt = system_prompt or settings.SYSTEM_PROMPT
         messages = [{"role": "system", "content": prompt}]
->>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
 
         if conversation_history:
             for msg in conversation_history[-10:]:
@@ -174,12 +188,43 @@ class LLMService:
                 conversation_history=conversation_history,
                 system_prompt=system_prompt,
             )
-
+        elif self._provider == "local":
+            return await self._generate_local_response(
+                user_message=user_message,
+                conversation_history=conversation_history,
+                system_prompt=system_prompt,
+            )
+        
         return await self._generate_azure_response(
             user_message=user_message,
             conversation_history=conversation_history,
             system_prompt=system_prompt,
         )
+
+    async def _generate_local_response(
+        self,
+        user_message: str,
+        conversation_history: List[ChatMessage] = None,
+        system_prompt: Optional[str] = None,
+    ) -> str:
+        start_time = time.time()
+        messages = self._build_messages(user_message, conversation_history, system_prompt)
+
+        try:
+            response = await self._local_async_client.chat.completions.create(
+                model=self._model_name,
+                messages=messages,
+                max_tokens=settings.LOCAL_LLM_MAX_NEW_TOKENS,
+                temperature=settings.LOCAL_LLM_TEMPERATURE,
+            )
+
+            result = response.choices[0].message.content.strip()
+            elapsed = time.time() - start_time
+            logger.info(f"Local LLM response in {elapsed:.2f}s | Response: {result[:100]}...")
+            return result
+        except Exception as e:
+            logger.error(f"Local LLM generation failed: {e}")
+            raise
 
     async def _generate_azure_response(
         self,

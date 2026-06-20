@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     LOCAL_LLM_MAX_NEW_TOKENS: int = 96
     LOCAL_LLM_TEMPERATURE: float = 0.7
     LOCAL_LLM_TOP_P: float = 0.9
-    LOCAL_LLM_USE_F16: bool = True
+    LOCAL_LLM_USE_FP16: bool = True
     LOCAL_LLM_MAX_INPUT_TOKENS: int = 1024
     
     # Azure OpenAI

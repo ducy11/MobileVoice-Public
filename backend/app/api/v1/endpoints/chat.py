@@ -1,17 +1,10 @@
 """
 MobileVoice Backend - Chat API Endpoints (Text-only)
-<<<<<<< HEAD
-=======
 Enhanced with knowledge grounding, robustness, and explainability.
->>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
 """
 from fastapi import APIRouter, HTTPException
 
 from app.core.logging import logger
-<<<<<<< HEAD
-from app.schemas.voice import ChatRequest, ChatResponse, ErrorResponse
-from app.services.llm_service import llm_service
-=======
 from app.schemas.voice import ChatRequest, ChatResponse, ErrorResponse, ExplainabilityInfo, SourceCitation
 from app.services.llm_service import llm_service
 from app.services.tts_service import tts_service
@@ -19,7 +12,6 @@ from app.services.knowledge_service import knowledge_service
 from app.services.robustness_service import robustness_service
 from app.services.accessibility_service import accessibility_service
 from app.services.explainability_service import explainability_service
->>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
 
 router = APIRouter(prefix="/chat", tags=["chat"])
 
@@ -29,19 +21,6 @@ router = APIRouter(prefix="/chat", tags=["chat"])
     response_model=ChatResponse,
     responses={500: {"model": ErrorResponse}},
     summary="Text Chat",
-<<<<<<< HEAD
-    description="Send a text message to the AI assistant",
-)
-async def chat_message(request: ChatRequest):
-    """Send a text message and get an AI response (no voice)."""
-    try:
-        response = await llm_service.generate_response(
-            user_message=request.message,
-            conversation_history=request.conversation_history,
-        )
-
-        return ChatResponse(response=response, model=llm_service.model_used)
-=======
     description="Send a text message to the AI assistant with knowledge grounding and explainability",
 )
 async def chat_message(request: ChatRequest):
@@ -138,7 +117,6 @@ async def chat_message(request: ChatRequest):
             audio_url=audio_url,
             audio_duration_seconds=audio_duration,
         )
->>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
 
     except Exception as e:
         logger.error(f"Chat error: {e}", exc_info=True)
