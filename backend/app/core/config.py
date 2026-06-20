@@ -16,8 +16,17 @@ class Settings(BaseSettings):
     DEBUG: bool = False
 
     # LLM provider: "azure" or "gemini"
-    LLM_PROVIDER: str = "azure"
+    LLM_PROVIDER: str = "local"
 
+    # Local LLM (Owen via transformers)
+    LOCAL_LLM_MODEL: str = "Qwen/Qwen2.5-1.5B-Instruct"
+    LOCAL_LLM_DEVICE: str = "cuda"
+    LOCAL_LLM_MAX_NEW_TOKENS: int = 96
+    LOCAL_LLM_TEMPERATURE: float = 0.7
+    LOCAL_LLM_TOP_P: float = 0.9
+    LOCAL_LLM_USE_F16: bool = True
+    LOCAL_LLM_MAX_INPUT_TOKENS: int = 1024
+    
     # Azure OpenAI
     AZURE_OPENAI_API_KEY: str = ""
     AZURE_OPENAI_ENDPOINT: str = ""
@@ -43,13 +52,6 @@ class Settings(BaseSettings):
     MAX_AUDIO_DURATION_SECONDS: int = 60
     CORS_ORIGINS: List[str] = ["*"]
 
-<<<<<<< HEAD
-    # System prompt for Vietnamese voice assistant
-    SYSTEM_PROMPT: str = (
-        "Bạn là một trợ lý AI thông minh, thân thiện, giao tiếp bằng tiếng Việt. "
-        "Bạn trả lời ngắn gọn, rõ ràng và hữu ích. "
-        "Khi người dùng hỏi bằng giọng nói, hãy trả lời tự nhiên như đang trò chuyện."
-=======
     # Knowledge base
     KNOWLEDGE_DATA_DIR: str = "./app/data"
 
@@ -79,7 +81,6 @@ class Settings(BaseSettings):
         "Bạn giúp người lớn tuổi và trẻ em tìm hiểu về Cải lương và các nơi đẹp ở miền Tây. "
         "Dùng từ ngữ đơn giản, tránh từ chuyên môn. "
         "Nếu phải dùng từ khó, hãy giải thích ngay."
->>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
     )
 
     @field_validator("CORS_ORIGINS", mode="before")
@@ -96,7 +97,7 @@ class Settings(BaseSettings):
     @classmethod
     def validate_llm_provider(cls, v):
         provider = v.strip().lower()
-        if provider not in {"azure", "gemini"}:
+        if provider not in {"azure", "gemini", "local"}:
             raise ValueError("LLM_PROVIDER must be either 'azure' or 'gemini'")
         return provider
 

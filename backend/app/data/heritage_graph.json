@@ -1,0 +1,29 @@
+{
+  "nodes": {
+    "nhà hát cao văn lầu": {"type": "Địa danh", "info": "Công trình kiến trúc mô phỏng 3 chiếc nón lá đặc trưng tại Bạc Liêu."},
+    "cao văn lầu": {"type": "Nhân vật", "info": "Cố nhạc sĩ, nhạc sư tài hoa, tác giả của bản Dạ cổ hoài lang."},
+    "dạ cổ hoài lang": {"type": "Tác phẩm", "info": "Bản cổ nhạc bất hủ sáng tác năm 1919, nền tảng của vọng cổ Nam Bộ."},
+    "bạc liêu": {"type": "Địa danh", "info": "Tỉnh thành nơi nhạc sĩ sinh sống, sáng tác và có nhà hát mang tên ông."},
+    "long an": {"type": "Địa danh", "info": "Quê quán gốc của nhạc sĩ Cao Văn Lầu."},
+    "trần hồng nga": {"type": "Nhân vật", "info": "Vợ của nhạc sĩ Cao Văn Lầu, nguồn cảm hứng lớn nhất để ông viết nên Dạ cổ hoài lang."},
+    "đờn ca tài tử": {"type": "Thể loại", "info": "Dòng nhạc dân tộc được UNESCO công nhận là Di sản văn hóa phi vật thể năm 2013."},
+    "đờn kìm": {"type": "Nhạc cụ", "info": "Nhạc cụ chính dùng để sáng tác và độc tấu bản Dạ cổ hoài lang."},
+    "vọng cổ": {"type": "Thể loại", "info": "Bản nhạc phát triển từ nền tảng gốc của bài Dạ cổ hoài lang."},
+    "nhạc khốt": {"type": "Nhân vật", "info": "Thầy dạy nhạc đầu tiên của nhạc sĩ Cao Văn Lầu tại Bạc Liêu."},
+    "chùa cao văn lầu": {"type": "Địa danh", "info": "Nơi đặt khu lưu niệm và phần mộ của cố nhạc sĩ tại Bạc Liêu."}
+  },
+  "edges": [
+    {"source": "nhà hát cao văn lầu", "target": "cao văn lầu", "relation": "VINH_DANH", "text": "được xây dựng nhằm vinh danh"},
+    {"source": "nhà hát cao văn lầu", "target": "bạc liêu", "relation": "TỌA_LẠC_TẠI", "text": "được xây dựng tại trung tâm tỉnh"},
+    {"source": "cao văn lầu", "target": "dạ cổ hoài lang", "relation": "SÁNG_TÁC", "text": "là tác giả sáng tác ra bản chính thức"},
+    {"source": "cao văn lầu", "target": "long an", "relation": "QUÊ_QUÁN", "text": "có quê quán gốc tại"},
+    {"source": "cao văn lầu", "target": "bạc liêu", "relation": "SỰ_NGHIỆP", "text": "gắn liền phần lớn cuộc đời và sự nghiệp với"},
+    {"source": "cao văn lầu", "target": "trần hồng nga", "relation": "KẾT_HÔN", "text": "kết hôn với người vợ hiền là bà"},
+    {"source": "cao văn lầu", "target": "nhạc khốt", "relation": "HỌC_TRÒ", "text": "là học trò thăng tiến nhanh nhất của nhạc sư"},
+    {"source": "dạ cổ hoài lang", "target": "trần hồng nga", "relation": "CẢM_HỨNG", "text": "được ra đời dựa trên nỗi lòng thương nhớ dành cho bà"},
+    {"source": "dạ cổ hoài lang", "target": "đờn ca tài tử", "relation": "THUỘC_THỂ_LOẠI", "text": "là tác phẩm tiêu biểu bậc nhất của dòng"},
+    {"source": "dạ cổ hoài lang", "target": "đờn kìm", "relation": "SỬ_DỤNG", "text": "được hòa âm và chỉnh lý chuẩn mực nhất trên"},
+    {"source": "dạ cổ hoài lang", "target": "vọng cổ", "relation": "PHÁT_TRIỂN_THÀNH", "text": "chính là nền tảng cốt lõi biến đổi thành bài"},
+    {"source": "chùa cao văn lầu", "target": "cao văn lầu", "relation": "TƯỞNG_NIỆM", "text": "là nơi đặt khu lưu niệm và phần mộ tưởng nhớ"}
+  ]
+}

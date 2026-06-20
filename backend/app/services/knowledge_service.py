@@ -40,6 +40,7 @@ class KnowledgeService:
         self._pieces: List[dict] = []
         self._terminology: List[dict] = []
         self._bias_guidelines: dict = {}
+        self._kg_database: dict = {"nodes": {}, "edges": []}
         self._loaded = False
 
     @property
@@ -82,6 +83,12 @@ class KnowledgeService:
             with open(bias_file, "r", encoding="utf-8") as f:
                 self._bias_guidelines = json.load(f)
             logger.info("Loaded bias guidelines")
+
+        graph_file = data_dir / "heritage_graph.json"
+        if graph_file.exists():
+            with open(graph_file, "r", encoding="utf-8") as f:
+                self._kg_database = json.load(f)
+            logger.info(f"Loaded Graph Data: {len(self._kg_database.get('nodes', {}))} nodes, {len(self._kg_database.get('edges', []))} edges")
 
         self._loaded = True
 
@@ -259,6 +266,30 @@ class KnowledgeService:
 
     def get_bias_guidelines(self) -> dict:
         return self._bias_guidelines
+    
+    def get_graph_nodes(self) -> List[str]:
+        return list(self._kg_database.get("nodes", {}).keys())
+    
+    def query_graph(self, entity: str) -> str:
+        entity = entity.strip().lower()
+        nodes = self._kg_database.get("nodes", {})
+        edges = self._kg_database.get("edges", [])
 
+        if entity not in nodes:
+            return f"[ERROR] Entity '{entity}'  not found in Knowledge Graph."
+
+        node_info = nodes[entity]
+        output = f"[FOUND] Entity: {entity.upper()} ({node_info['type']})\n"
+        output += f"[INFO] Description: {node_info['info']}\n"
+        output += f"[GRAPH LINKS] Connected relationships:\n"
+
+        relations = [edge for edge in edges if edge["source"] == entity]
+        if relations:
+            for edge in relations:
+                output += f" -> {entity.title()} --[{edge['relation']}]--> {edge['target'].title()} ({edge['text']} {edge['target'].title()})\n"
+        else:
+            output += "   (This node has no outgoing relationships configured)"
+        return output
+    
 
 knowledge_service = KnowledgeService()
