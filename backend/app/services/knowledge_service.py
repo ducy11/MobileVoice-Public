@@ -130,6 +130,77 @@ class KnowledgeService:
     def search(self, query: str, top_k: int = 3) -> KnowledgeSearchResult:
         if not self._loaded:
             return KnowledgeSearchResult(query=query)
+        
+        kg_sites = []
+        kg_artists = []
+        kg_pieces = []
+        kg_terms = []
+
+        nodes = self._kg_database.get("nodes", {})
+        edges = self._kg_database.get("edges", [])
+
+        detected_entity = None
+        normalized_query = self._normalize(query)
+
+        for node_key in nodes.keys():
+            normalized_node_key = self._normalize(node_key)
+            if normalized_node_key in normalized_query:
+                detected_entity = node_key
+                break
+        
+        if detected_entity:
+            node_info = nodes[detected_entity]
+            entity_type = node_info["type"]
+
+            def build_entry(e_id, e_info, is_neighbor=False, context_mgs=""):
+                raw_info = e_info.get("info", "")
+                current_type = e_info["type"]
+                is_term = current_type in {"Thuật ngữ", "Thể loại", "Nhạc cụ"}
+
+                return {
+                    "id": e_id,
+                    "name": e_id.title() if e_info["type"] != "Tác phẩm" else None,
+                    "title": e_id.title() if e_info["type"] == "Tác phẩm" else None,
+                    "term": e_id.title() if is_term else None,
+                    "description": raw_info,
+                    "description_simple": raw_info,
+                    "biography": raw_info if current_type == "Nhân vật" else None,
+                    "biography_simple": raw_info if current_type == "Nhân vật" else None,
+                    "definition": raw_info if is_term else None,
+                    "definition_simple": raw_info if is_term else None,
+                    "cai_luong_connection": context_mgs if is_neighbor else "Primary entity extracted from Local Knowledge Graph.",
+                    "visitor_info": {"opening_hours": "07:30 - 17:00", "ticket_price": "Free (Demo Site)"},
+                    "sources": ["heritage_graph.json"]
+                }
+            
+            primary_entry = build_entry(detected_entity, node_info)
+            if entity_type == "Địa danh": kg_sites.append(primary_entry)
+            elif entity_type == "Nhân vật": kg_artists.append(primary_entry)
+            elif entity_type == "Tác phẩm": kg_pieces.append(primary_entry)
+            elif entity_type in {"Thuật ngữ", "Thể loại", "Nhạc cụ"}: kg_terms.append(primary_entry)
+
+            for edge in edges:
+                if edge["source"] == detected_entity:
+                    target_id = edge["target"]
+                    if target_id in nodes:
+                        t_info = nodes[target_id]
+                        t_type = t_info["type"]
+                        relation_msg = f"Relation: {edge['text']} {target_id.title()}"
+
+                        neighbor_entry = build_entry(target_id, t_info, is_neighbor=True, context_mgs=relation_msg)
+
+                        if t_type == "Địa danh" and not any(x["id"] == target_id for x in kg_sites): kg_sites.append(neighbor_entry)
+                        elif t_type == "Nhân vật" and not any(x["id"] == target_id for x in kg_artists): kg_artists.append(neighbor_entry)
+                        elif t_type == "Tác phẩm" and not any(x["id"] == target_id for x in kg_pieces): kg_pieces.append(neighbor_entry)
+                        elif t_type in {"Thuật ngữ", "Thể loại", "Nhạc cụ"} and not any(x["id"] == target_id for x in kg_terms): kg_terms.append(neighbor_entry)
+
+            return KnowledgeSearchResult(
+                sites=kg_sites,
+                artists=kg_artists,
+                pieces=kg_pieces,
+                terminology=kg_terms,
+                query=query
+            )         
 
         keywords = self._tokenize(query)
         normalized_keywords = [self._normalize(kw) for kw in keywords]
