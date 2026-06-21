@@ -118,6 +118,17 @@ async def root():
         "heritage": "/api/v1/heritage/sites",
     }
 
+@app.get("/api/v1/health", tags=["health"])
+async def health_check():
+    return {
+        "status": "healthy",
+        "services": {
+            "stt": "ready",
+            "llm": "ready",
+            "tts": "ready"
+        }
+    }
+
 
 if __name__ == "__main__":
     import uvicorn
