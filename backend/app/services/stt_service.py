@@ -208,14 +208,8 @@ class STTService:
                 beam_size=5,
                 best_of=3,
                 condition_on_previous_text=False,
-                initial_prompt="Cải lương, đờn ca tài tử, miền Tây Nam Bộ, di sản văn hóa, nghệ thuật truyền thống Việt Nam.",
                 no_speech_threshold=0.5,
-                vad_filter=True,
-                vad_parameters=dict(
-                    min_silence_duration_ms=300,
-                    speech_pad_ms=200,
-                    threshold=0.35,
-                ),
+                vad_filter=False,
             )
 
             # Collect all segments

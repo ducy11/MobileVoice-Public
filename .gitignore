@@ -14,12 +14,9 @@ venv/
 .venv/
 env/
 .env
-<<<<<<< HEAD
-=======
 .env.*
 !.env.example
 !.env.*.example
->>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
 *.log
 
 # ========================
@@ -53,15 +50,12 @@ backend/audio_cache/
 .docker/
 
 # ========================
-<<<<<<< HEAD
-=======
 # Local Tooling / Git Backups
 # ========================
 **/.claude/settings.local.json
 .git.backup/
 
 # ========================
->>>>>>> b753c5d850d6f1c2e53b9745fe663f60746f55f2
 # Node / Mobile (Expo)
 # ========================
 node_modules/
@@ -104,4 +98,4 @@ docs/diagrams/architecture.png
 docs/diagrams/diagrams.md
 docs/diagrams/rag_pipeline.png
 docs/diagrams/voice_pipeline.png
-.gitignore
+test/
