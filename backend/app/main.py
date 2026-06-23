@@ -2,9 +2,11 @@
 MobileVoice Backend - FastAPI Application Entry Point
 Smart Voice Travel Assistant for Cai Luong Art at Western Vietnam Heritage Sites
 """
+import os
 from contextlib import asynccontextmanager
-
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from app.core.config import settings
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
@@ -104,6 +106,8 @@ app.add_middleware(
 # Include API routes
 app.include_router(api_router)
 
+os.makedirs(settings.TTS_OUTPUT_DIR, exist_ok=True)
+app.mount("/audio", StaticFiles(directory=settings.TTS_OUTPUT_DIR), name="audio_cache")
 
 # Root endpoint
 @app.get("/", tags=["root"])
@@ -117,18 +121,6 @@ async def root():
         "health": "/api/v1/health",
         "heritage": "/api/v1/heritage/sites",
     }
-
-@app.get("/api/v1/health", tags=["health"])
-async def health_check():
-    return {
-        "status": "healthy",
-        "services": {
-            "stt": "ready",
-            "llm": "ready",
-            "tts": "ready"
-        }
-    }
-
 
 if __name__ == "__main__":
     import uvicorn

@@ -3,6 +3,7 @@
  * Configure server URL, audio preferences, and app settings.
  */
 import React, { useState, useEffect } from "react";
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   View,
   Text,
@@ -28,12 +29,32 @@ export default function SettingsScreen() {
   const [healthStatus, setHealthStatus] = useState<HealthResponse | null>(null);
   const [isChecking, setIsChecking] = useState(false);
 
+  useEffect(() => {
+    const loadSavedUrl = async () => {
+      try {
+        const savedUrl = await AsyncStorage.getItem('SAVED_SERVER_URL');
+        if (savedUrl) {
+          setServerUrl(savedUrl);
+          apiService.setBaseUrl(savedUrl);
+          updateSettings({ serverUrl: savedUrl });
+        }
+      } catch (e) {
+        console.error('Lỗi khi tải URL:', e);
+      }
+    };
+    loadSavedUrl();
+  }, [updateSettings]);
+
   const handleCheckConnection = async () => {
     setIsChecking(true);
     try {
       apiService.setBaseUrl(serverUrl);
       updateSettings({ serverUrl });
       const health = await apiService.checkHealth();
+
+      await AsyncStorage.setItem('SAVED_SERVER_URL', serverUrl);
+      updateSettings({ serverUrl });
+
       setHealthStatus(health);
       setConnected(true);
       Alert.alert("✅ Kết nối thành công!", "Server đang hoạt động.");
