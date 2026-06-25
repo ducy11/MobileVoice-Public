@@ -5,6 +5,7 @@
 import axios, { AxiosInstance } from "axios";
 import { File as ExpoFile } from "expo-file-system";
 import { Config, API_ENDPOINTS } from "@/constants/config";
+import { Platform } from "react-native";
 import {
   VoiceProcessResponse,
   TranscriptionResponse,
@@ -82,18 +83,23 @@ class ApiService {
   ): Promise<VoiceProcessResponse> {
     const formData = new FormData();
 
-    // Read the audio file and append to form data
-    const audioFile = new ExpoFile(audioUri);
-    if (!audioFile.exists) {
-      throw new Error("Audio file not found");
-    }
+    if (Platform.OS === 'web') {
+      const response = await fetch(audioUri);
+      const blob = await response.blob();
+      formData.append("file", blob, "recording.webm");
+    } else {
+      // Read the audio file and append to form data
+      const audioFile = new ExpoFile(audioUri);
+      if (!audioFile.exists) {
+        throw new Error("Audio file not found");
+      }
 
-    // Append audio file
-    formData.append("file", {
-      uri: audioUri,
-      name: "recording.m4a",
-      type: "audio/m4a",
-    } as any);
+      formData.append("file", {
+        uri: audioUri,
+        name: "recording.m4a",
+        type: "audio/m4a",
+      } as any);
+    }
 
     // Append conversation history if available
     if (conversationHistory.length > 0) {

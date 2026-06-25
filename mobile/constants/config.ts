@@ -11,7 +11,7 @@ const PROD_API_URL = "https://api.mobilevoice.app";
 export const Config = {
   // API
   API_URL: __DEV__ ? DEV_API_URL : PROD_API_URL,
-  API_TIMEOUT: 60000, // 60 seconds for voice processing
+  API_TIMEOUT: 120000, // 120 seconds for voice processing
 
   // Audio Recording
   AUDIO_SAMPLE_RATE: 44100,
