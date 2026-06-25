@@ -1,6 +1,7 @@
 import os
 import sys
 import asyncio
+import difflib as diff
 from pathlib import Path
 
 venv_site_packages = Path(__file__).parent / "backend" / ".venv" / "lib" / "python3.10" / "site-packages"
@@ -56,17 +57,32 @@ async def run_full_voice_pipeline(mock_audio_path: str):
         return
     
     print("\n[STEP 3/5] Extracting facts from Upgraded Knowledge Graph.")
-    retrieved_context = knowledge_service.get_context_for_prompt(user_transcription)
-    print("   -> Retrieved Context Text Block:")
-    print(retrieved_context.context_text)
+
+    valid_heritage_keywords = [
+        "dạ cổ hoài lang",
+        "chợ nổi cái răng",
+        "bến nhà rồng",
+        "đờn ca tài tử",
+        "vọng cổ",
+        "đờn kìm"
+    ]
+    
+    clean_transcription = fuzzy_correct_keyword(
+        user_text=user_transcription,
+        valid_keywords=valid_heritage_keywords,
+        threshold=0.55
+    )
+
+    retrieved_context = knowledge_service.search(clean_transcription)
+    print(f"   -> Retrieved Context Text Block:\n{retrieved_context}")
 
 
     print("\n[STEP 4/5] Sending enriched context payload to Local LLM.")
-    system_prompt = f"{settings.SYSTEM_PROMPT}\n\nDỮ LIỆU THAM KHẢO:\n{retrieved_context.context_text}"
-
+    system_prompt = f"{settings.SYSTEM_PROMPT}\n\nDỮ LIỆU THAM KHẢO:\n{retrieved_context}"
+    prompt = f"Câu hỏi: {clean_transcription}\nHãy trả lời dựa trên dữ liệu tham khảo."
+    
     llm_response = await llm_service.generate_response(
-        user_message=user_transcription,
-        conversation_history=None,
+        user_message=prompt,
         system_prompt=system_prompt 
     );
     print(f"   -> LLM Answer: '{llm_response}'")
@@ -77,9 +93,53 @@ async def run_full_voice_pipeline(mock_audio_path: str):
 
     os.makedirs(settings.TTS_OUTPUT_DIR, exist_ok=True)
 
-    tts_service.synthesize(text=llm_response, output_audio_path=output_audio_path)
+    if not tts_service.is_loaded:
+        tts_service.initialize()
+
+    audio_filename, audio_bytes, duration = await tts_service.synthesize(text=llm_response)
+    output_audio_path = tts_service.get_audio_path(audio_filename)
+    
     print(f"   -> [SUCCESS] Final voice response synthesized cleanly to: {output_audio_path}")
+    print(f"   -> [INFO] Audio Duration: {duration:.1f} seconds")
     print("\n=== FULL VOICE PIPELINE INTEGRATION TEST COMPLETE ===")
+
+def fuzzy_correct_keyword(user_text: str, valid_keywords: list, threshold: float = 0.6) -> str:
+    user_text_lower = user_text.lower().strip()
+    best_keyword = None
+    highest_score = 0.0
+
+    for kw in valid_keywords:
+        kw_lower = kw.lower().strip()
+
+        if kw_lower in user_text_lower:
+            return user_text_lower.replace(kw_lower, kw_lower)
+        
+        kw_words = kw_lower.split()
+        text_words = user_text_lower.split()
+        window_size = len(kw_words)
+
+        if len(text_words) >= window_size:
+            for i in range(len(text_words) - window_size + 1):
+                sub_phrase = " ".join(text_words[i:i + window_size])
+                score = diff.SequenceMatcher(None, kw_lower, sub_phrase).ratio()
+
+                if score > highest_score:
+                    highest_score = score
+                    best_keyword = kw
+    
+    if highest_score >= threshold and best_keyword:
+        print(f"  [Fuzzy Match] Spelling error detected! Original version: '{user_text}")
+        print(f"  [Fuzzy Match] Automatic standardization of system keywords:'{best_keyword}")
+
+        kw_words_len = len(best_keyword.split())
+        for i in range(len(text_words) - kw_words_len + 1):
+            sub_phrase = " ".join(text_words[i:i + kw_words_len])
+            if diff.SequenceMatcher(None, best_keyword.lower(), sub_phrase).ratio() == highest_score:
+                text_words[i:i + kw_words_len] = best_keyword.lower().split()
+                break
+        return " ".join(text_words)
+    
+    return user_text_lower
 
 if __name__ == "__main__":
     sample_input_audio = "./test/test_input_speech.m4a"
