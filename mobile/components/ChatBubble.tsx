@@ -6,6 +6,7 @@ import React, { useState } from "react";
 import { View, Text, Pressable, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { ChatMessage } from "@/types";
+import KnowledgeGraph from './KnowledgeGraph';
 
 interface ChatBubbleProps {
   message: ChatMessage;
@@ -152,6 +153,12 @@ export function ChatBubble({ message, onPlayAudio }: ChatBubbleProps) {
               {message.isPlaying ? "Đang phát" : "Nghe lại"}
             </Text>
           </Pressable>
+        )}
+
+        {!isUser && message.extractedKeywords && message.extractedKeywords.length > 0 && (
+          <View style={styles.graphContainer}>
+            <KnowledgeGraph activeKeywords={message.extractedKeywords} />
+          </View>
         )}
 
         {/* Timestamp */}
@@ -320,5 +327,11 @@ const styles = StyleSheet.create({
   },
   aiTime: {
     color: "rgba(255, 255, 255, 0.3)",
+  },
+  graphContainer: {
+    marginTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: "rgba(108, 92, 231, 0.15)",
+    paddingTop: 8,
   },
 });

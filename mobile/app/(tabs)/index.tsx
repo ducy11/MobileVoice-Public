@@ -14,6 +14,7 @@ import {
   Easing,
   TextInput,
   TouchableOpacity,
+  ScrollView,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -23,6 +24,7 @@ import { VoiceButton } from "@/components/VoiceButton";
 import { ChatBubble } from "@/components/ChatBubble";
 import { WaveformVisualizer } from "@/components/WaveformVisualizer";
 import { StatusIndicator } from "@/components/StatusIndicator";
+import KnowledgeGraph from "@/components/KnowledgeGraph";
 
 export default function VoiceChatScreen() {
   const insets = useSafeAreaInsets();
@@ -111,23 +113,30 @@ export default function VoiceChatScreen() {
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         {messages.length === 0 ? (
-          <View style={styles.emptyState}>
-            <Animated.View
-              style={[styles.emptyContent, { opacity: fadeAnim }]}
-            >
-              <Text style={styles.emptyEmoji}>🎤</Text>
-              <Text style={styles.emptyTitle}>Xin chào!</Text>
-              <Text style={styles.emptyText}>
-                Nhấn nút micro bên dưới và bắt đầu nói.{"\n"}
-                Tôi sẽ lắng nghe và trả lời bạn bằng giọng nói.
-              </Text>
-              <View style={styles.featureList}>
-                <FeatureItem icon="💬" text="Hỏi đáp bằng giọng nói tiếng Việt" />
-                <FeatureItem icon="🧠" text="AI thông minh, trả lời tự nhiên" />
-                <FeatureItem icon="🔊" text="Phản hồi bằng giọng nói" />
+          <ScrollView
+            style={styles.chatContainer}
+            contentContainerStyle={styles.emptyScrollContent}
+            showsVerticalScrollIndicator={false}
+          >
+            <Animated.View style={[styles.emptyStateContainer, { opacity: fadeAnim }]}>
+              <View style={styles.emptyContent}>
+                <Text style={styles.emptyEmoji}>🎤</Text>
+                <Text style={styles.emptyTitle}>Xin chào!</Text>
+                <Text style={styles.emptyText}>
+                  Nhấn nút micro bên dưới và bắt đầu nói.{"\n"}
+                  Tôi sẽ lắng nghe và trả lời bạn bằng giọng nói.
+                </Text>
+                <View style={styles.featureList}>
+                  <FeatureItem icon="💬" text="Hỏi đáp bằng giọng nói tiếng Việt" />
+                  <FeatureItem icon="🧠" text="AI thông minh, trả lời tự nhiên" />
+                  <FeatureItem icon="🔊" text="Phản hồi bằng giọng nói" />
+                </View>
               </View>
+              <View style={styles.graphSection}>
+                <KnowledgeGraph />
+              </View>  
             </Animated.View>
-          </View>
+          </ScrollView>
         ) : (
           <FlatList
             ref={flatListRef}
@@ -420,5 +429,37 @@ const styles = StyleSheet.create({
   suggestionText: {
     color: "#A29BFE",
     fontSize: 13,
+  },
+  emptyScrollContent: {
+    paddingVertical: 20,
+    alignItems: "center",
+  },
+  emptyStateContainer: {
+    width: "100%",
+    alignItems: "center",
+    maxWidth: 600, 
+  },
+  stylesFeatureListOverride: {
+    alignSelf: "stretch",
+    gap: 12,
+    width: "100%",
+    maxWidth: 450, 
+  },
+  graphSection: {
+    width: "100%",
+    minHeight: 500, 
+    marginTop: 28,
+    marginBottom: 20,
+  },
+  scrollContent: {
+    padding: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '100%',
+  },
+  graphBox: {
+    width: '100%',
+    maxWidth: 800,
+    marginTop: 40,
   },
 });

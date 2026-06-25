@@ -26,6 +26,7 @@ export interface ChatMessage {
   isPlaying?: boolean;
   suggestedQuestions?: string[];
   explainability?: ExplainabilityInfo;
+  extractedKeywords?: string[];
 }
 
 export interface VoiceProcessResponse {
