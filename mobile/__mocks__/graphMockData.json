@@ -1,0 +1,18 @@
+{
+    "nodes": [
+        { "id": "node1", "label": "Nhận diện giọng nói", "type": "concept" },
+        { "id": "node2", "label": "Trực quan hóa đồ thị", "type": "concept" },
+        { "id": "node3", "label": "Expo React Native", "type": "technology" },
+        { "id": "node4", "label": "MobileVoice", "type": "project" },
+        { "id": "node5", "label": "Câu hỏi: \"Dạ cổ hoài lang?\"", "type": "query" },
+        { "id": "node6", "label": "Cải lương miền Tây", "type": "topic" },
+        { "id": "node7", "label": "Hôm nay", "type": "time" }
+    ],
+    "edges": [
+        { "id": "edge1", "source": "node1", "target": "node2", "label": "kết hợp với" },
+        { "id": "edge2", "source": "node4", "target": "node3", "label": "sử dụng" },
+        { "id": "edge3", "source": "node5", "target": "node1", "label": "đầu vào cho" },
+        { "id": "edge4", "source": "node5", "target": "node6", "label": "liên quan đến" },
+        { "id": "edge5", "source": "node5", "target": "node7", "label": "thời gian" }
+    ]
+}
