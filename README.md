@@ -110,6 +110,43 @@ GEMINI_MODEL=gemini-2.5-flash
 | POST | `/api/v1/chat/message` | Text-only chat |
 | GET | `/api/v1/health` | Health check |
 
+## Vector Database (Milvus v2.6)
+
+The backend uses **Milvus v2.6** for semantic vector search with the following architecture:
+
+- **Vector DB**: Milvus v2.6.19 (Docker standalone)
+- **Python SDK**: pymilvus 2.6.16
+- **Embedding Model**: sentence-transformers/all-MiniLM-L6-v2 (384-dim, GPU)
+- **Index Type**: AUTOINDEX with COSINE metric
+- **Search Strategy**: Hybrid (vector semantic search + keyword/graph fallback)
+
+### Configuration
+
+Edit `backend/.env`:
+```env
+MILVUS_HOST=milvus
+MILVUS_PORT=19530
+MILVUS_COLLECTION_NAME=heritage_qa_collection
+MILVUS_DIMENSION=384
+EMBEDDING_MODEL_NAME=sentence-transformers/all-MiniLM-L6-v2
+EMBEDDING_DEVICE=cuda
+VECTOR_SEARCH_TOP_K=5
+VECTOR_SEARCH_ENABLED=true
+```
+
+### Running with Docker
+
+```bash
+cd backend
+docker-compose up -d
+```
+
+This starts Milvus, etcd, minio, and the backend. The knowledge base is automatically indexed into the vector store on startup.
+
+### Graceful Fallback
+
+If Milvus is unavailable, the system automatically falls back to keyword-based search. No crash occurs.
+
 ## License
 
 MIT

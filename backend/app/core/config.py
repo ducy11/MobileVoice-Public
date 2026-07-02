@@ -2,6 +2,7 @@
 MobileVoice Backend - Core Configuration
 """
 import json
+import os
 from typing import List
 from pydantic_settings import BaseSettings
 from pydantic import field_validator
@@ -55,6 +56,21 @@ class Settings(BaseSettings):
     # Knowledge base
     KNOWLEDGE_DATA_DIR: str = "./app/data"
 
+    # Milvus
+    MILVUS_HOST: str = "milvus"
+    MILVUS_PORT: str = "19530"
+    MILVUS_COLLECTION_NAME: str = "heritage_qa_collection"
+    MILVUS_DIMENSION: int = 384  
+
+    # Embedding model
+    EMBEDDING_MODEL_NAME: str = "sentence-transformers/all-MiniLM-L6-v2"
+    EMBEDDING_DEVICE: str = "cuda" 
+    VECTOR_SEARCH_TOP_K: int = 5
+    VECTOR_SEARCH_ENABLED: bool = True
+
+    # Hugging Face Hub token (enables authenticated requests / higher rate limits)
+    HF_TOKEN: str = ""
+
     # Accessibility
     DEFAULT_MODE: str = "normal"
 
@@ -107,3 +123,6 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+if settings.HF_TOKEN:
+    os.environ.setdefault("HF_TOKEN", settings.HF_TOKEN)

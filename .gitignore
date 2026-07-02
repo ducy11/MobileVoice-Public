@@ -51,6 +51,9 @@ backend/audio_cache/
 # Docker
 # ========================
 .docker/
+backend/milvus_data/
+backend/minio_data/
+backend/etcd_data/
 
 # ========================
 # Local Tooling / Git Backups

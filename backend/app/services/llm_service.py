@@ -12,6 +12,9 @@ from app.core.config import settings
 from app.core.logging import logger
 from app.schemas.voice import ChatMessage
 
+# Vector DB is now managed by the dedicated VectorDBService (lazy init, v2.6 API).
+# See app.services.vector_db_service for the upgraded Milvus integration.
+
 
 class LLMService:
     """Language model service with configurable Azure OpenAI/Gemini provider."""
